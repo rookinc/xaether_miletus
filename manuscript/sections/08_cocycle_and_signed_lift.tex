@@ -1,38 +1,61 @@
-\section{Cocycle and Signed Lift}
+\section{The Signed Lift and a Companion Cocycle Invariant}
 \label{sec:cocycle}
 
-The spherical realization captures the metric geometry of the sector system, but
-it does not exhaust the transport content of the construction. A second
-invariant survives beyond the quadratic shadow. This invariant appears at the
-intermediate quotient
+The previous sections identify the transport-induced sector geometry on the
+quotient core and show that its Gram matrix satisfies the exact cubic identity
 \[
-\Gthirty\longrightarrow \Gfifteen,
+Q=MM^{\mathsf T}=A^3+2A^2+2I.
 \]
-which carries the structure of a signed \(2\)-lift.
+We now turn to a different invariant arising from the intermediate quotient
+\[
+\Gthirty\to\Gfifteen.
+\]
+This quotient carries the structure of a signed \(2\)-lift. The associated
+\(\ZZtwo\)-valued cocycle is not determined by the quadratic overlap matrix
+\(Q\), and therefore records information that is complementary to the sector
+geometry.
 
 \subsection{The signed lift}
 
 The map
 \[
-\Gthirty\longrightarrow \Gfifteen
+\Gthirty\to\Gfifteen
 \]
 is a double cover in which each vertex of \(\Gfifteen\) has a fiber of size
-\(2\). Each edge of the base graph lifts in one of two ways: parallel or
-crossed. Equivalently, the lift is encoded by a sign function
+\(2\). For a vertex \(u\in V(\Gfifteen)\), we write the two lifted vertices as
+\[
+u^+,\qquad u^-.
+\]
+
+Each edge of the base graph lifts in one of two ways:
+
+\begin{itemize}
+\item \emph{parallel}:
+\[
+u^+\sim v^+,\qquad u^-\sim v^-;
+\]
+\item \emph{crossed}:
+\[
+u^+\sim v^-,\qquad u^-\sim v^+.
+\]
+\end{itemize}
+
+This yields a sign function
 \[
 \sig:E(\Gfifteen)\to\{\pm1\},
 \]
-where \(+1\) denotes parallel lift behavior and \(-1\) denotes crossed lift
-behavior.
+where
+\[
+\sig(e)=
+\begin{cases}
++1,& \text{if }e\text{ lifts in parallel},\\
+-1,& \text{if }e\text{ lifts crossed}.
+\end{cases}
+\]
 
-This lift is not an auxiliary overlay placed on the core graph after the fact.
-It is induced by the transport construction itself. The intermediate quotient
-therefore carries genuinely additional information not visible on the base graph
-alone.
+\subsection{The cocycle}
 
-\subsection{The Thalean cocycle}
-
-Passing from signs \(\{\pm1\}\) to \(\ZZtwo=\{0,1\}\), define
+Passing from \(\{\pm1\}\) to \(\ZZtwo\), define
 \[
 \eps(e)=
 \begin{cases}
@@ -41,20 +64,17 @@ Passing from signs \(\{\pm1\}\) to \(\ZZtwo=\{0,1\}\), define
 \end{cases}
 \]
 
-\begin{definition}[Thalean cocycle]
-The \emph{Thalean cocycle} is the edge function
+\begin{definition}[Signed-lift cocycle]
+The \emph{signed-lift cocycle} of the transport construction is the function
 \[
 \eps:E(\Gfifteen)\to\ZZtwo
 \]
-induced by the signed lift
-\[
-\Gthirty\to\Gfifteen.
-\]
+defined by the sign rule above.
 \end{definition}
 
-Thus the cocycle records whether transport across a given base edge preserves
-the sheet or exchanges it. It is therefore the natural \(\ZZtwo\)-valued
-transport invariant associated with the lift.
+This cocycle records whether transport across a given edge preserves the sheet
+or exchanges it. It is therefore the natural \(\ZZtwo\)-valued invariant
+attached to the signed lift.
 
 \subsection{Loop holonomy}
 
@@ -66,108 +86,128 @@ is a cycle, define its holonomy parity by
 \[
 \omega(C):=\sum_{e\in C}\eps(e)\pmod 2.
 \]
-Then \(\omega(C)=0\) exactly when the lifted walk in \(\Gthirty\) returns to
-its original sheet, while \(\omega(C)=1\) when the lifted walk closes on the
-opposite sheet.
 
-\begin{theorem}[Holonomy interpretation]
-For any cycle \(C\subseteq \Gfifteen\), the parity sum
+\begin{proposition}[Holonomy criterion]
+\label{prop:holonomy}
+For any cycle \(C\subseteq \Gfifteen\),
 \[
-\omega(C)=\sum_{e\in C}\eps(e)\pmod 2
+\omega(C)=0
 \]
-records the sheet holonomy of the lifted cycle in \(\Gthirty\).
-\end{theorem}
+if and only if the lifted walk closes on its original sheet, and
+\[
+\omega(C)=1
+\]
+if and only if it closes on the opposite sheet.
+\end{proposition}
 
-This is the key conceptual difference between the cocycle and the sector
-geometry. The matrix \(M\) and the quadratic form \(Q=MM^{\mathsf T}\) measure
-pairwise overlap of sectors. The cocycle, by contrast, is detected only when
-one follows transport around loops. It is therefore a loop-level obstruction
-rather than a neighborhood-level metric observable.
+\begin{proof}
+Each crossed edge toggles the sheet, while each parallel edge preserves it. The
+total parity of crossed edges along the cycle therefore determines whether the
+lifted walk returns to its starting sheet or the opposite one.
+\end{proof}
 
-\subsection{Cohomological formulation}
+This is the key distinction between the cocycle and the overlap geometry. The
+matrix \(Q\) measures pairwise overlap of sector supports, whereas \(\eps\) is
+detected only by transport around loops.
 
-A sign assignment on edges is a \(1\)-cochain, and switching at vertices
-changes that assignment by a coboundary. Thus only the switching class of the
-cocycle is intrinsic.
+\subsection{Switching equivalence and cohomology}
 
-\begin{definition}[Switching equivalence]
-Two edge signings on \(\Gfifteen\) are \emph{switching-equivalent} if one is
-obtained from the other by switching at a collection of vertices.
-\end{definition}
+The cocycle is intrinsic only up to switching at vertices. A switching function
+\[
+\phi:V(\Gfifteen)\to\ZZtwo
+\]
+acts on edge values by
+\[
+\eps'(uv)=\eps(uv)+\phi(u)+\phi(v)\pmod 2.
+\]
 
-Equivalently, the associated \(\ZZtwo\)-valued functions differ by a
-coboundary. The lift therefore determines a cohomology class
+Thus the correct invariant is the switching class of \(\eps\), or equivalently
+the cohomology class
 \[
 [\eps]\in H^1(\Gfifteen,\ZZtwo).
 \]
 
 \begin{theorem}[Cocycle nontriviality]
-The Thalean cocycle defines a nontrivial cohomology class
+\label{thm:cocycle-nontrivial}
+The signed-lift cocycle defines a nontrivial cohomology class:
 \[
 [\eps]\neq 0\in H^1(\Gfifteen,\ZZtwo).
 \]
 \end{theorem}
 
-In the present implementation, the switching class admits a representative of
-minimal support size \(6\). This indicates that the cocycle is sparse in a
-suitable gauge, but not removable.
+\begin{proof}
+The cocycle is nontrivial because there exist cycles with odd holonomy. By
+Proposition~\ref{prop:holonomy}, such a cycle cannot occur if \(\eps\) were a
+coboundary. Hence \([\eps]\neq 0\).
+\end{proof}
+
+In the verified data, the switching class admits a representative of minimal
+support size \(6\).
 
 \subsection{Failure of local determination}
 
-Because \(\Gfifteen\cong \LP\) is edge-transitive, all edges have isomorphic
-finite-radius neighborhoods. Therefore any automorphism-invariant rule based
-only on local neighborhoods must assign the same value to every edge. But the
-cocycle takes both values \(0\) and \(1\). Hence it cannot be determined by any
-local edge rule.
+The cocycle is not recoverable from finite-radius local edge data on the core.
+This is because \(\Gfifteen\cong \LP\) is edge-transitive, so all rooted local
+edge neighborhoods are isomorphic, whereas the cocycle takes both values \(0\)
+and \(1\).
 
 \begin{theorem}[Failure of local determination]
-The Thalean cocycle cannot be recovered from any finite-radius,
+\label{thm:local-failure}
+The signed-lift cocycle cannot be recovered from any finite-radius,
 automorphism-invariant local rule on edges of \(\Gfifteen\).
 \end{theorem}
 
-This theorem is important for the architecture of the paper. It shows that the
-cocycle is not another expression of the quadratic sector geometry. It belongs
-to a genuinely different layer of structure.
+\begin{proof}
+Any such local rule would assign the same value to every edge, since all local
+rooted edge neighborhoods are isomorphic. But the cocycle takes both values
+\(0\) and \(1\), so no such rule can recover it.
+\end{proof}
 
-\subsection{Separation of roles}
+This theorem should be read modestly. The point is not that graph cocycles are
+novel in themselves, but that for the present transport construction the
+signed-lift invariant is independent of the sector overlap geometry and is not
+visible in the local edge neighborhoods of the core graph.
 
-The two invariant layers carried by the Thalean construction can now be stated
-cleanly.
+\subsection{Independence from the quadratic overlap structure}
+
+The role of the cocycle in this paper is now clear.
 
 \begin{itemize}
-\item The \emph{sector system} yields the incidence matrix \(M\), the Thalean
-quadratic
+\item The sector system yields the incidence matrix \(M\), the overlap matrix
 \[
 Q=MM^{\mathsf T},
 \]
-the polynomial identity
+the cubic identity
 \[
-Q=\coreadj^3+2\coreadj^2+2I,
+Q=A^3+2A^2+2I,
 \]
-and the induced spherical geometry.
-\item The \emph{signed lift} yields the cocycle
+and the induced three-angle spherical realization.
+\item The signed lift yields the cocycle
 \[
 \eps:E(\Gfifteen)\to\ZZtwo,
 \]
-the holonomy parity of loops, and the nontrivial cohomology class
-\[
-[\eps]\in H^1(\Gfifteen,\ZZtwo).
-\]
+its cohomology class \([\eps]\), and the associated loop-holonomy data.
 \end{itemize}
 
-These are not redundant descriptions of the same invariant. The metric geometry
-of the construction is quadratic and spherical; the topological memory of the
-construction is cocyclic and holonomic.
+The cocycle is therefore a companion invariant. It is part of the structure
+induced by the transport construction, but it is not encoded by the quadratic
+matrix \(Q\).
 
 \subsection{Summary}
 
-The main outcome of this section is that the intermediate quotient
+The intermediate quotient
 \[
 \Gthirty\to\Gfifteen
 \]
-is a signed \(2\)-lift classified by a nontrivial \(\ZZtwo\)-cocycle. This
-cocycle is detected by loop holonomy, not by quadratic overlap observables, and
-cannot be reconstructed from local edge data on the core. The next section
-draws the full picture together and explains the conceptual meaning of having
-both a cubic spherical metric structure and a separate cocyclic transport
-memory.
+defines a signed \(2\)-lift and a corresponding \(\ZZtwo\)-valued cocycle
+\[
+\eps:E(\Gfifteen)\to\ZZtwo.
+\]
+This cocycle is detected by loop holonomy, is nontrivial in
+\[
+H^1(\Gfifteen,\ZZtwo),
+\]
+and cannot be recovered from local edge data on the core. Its role in the paper
+is not to compete with the main theorem, but to record a companion invariant of
+the transport construction that is independent of the quadratic overlap
+structure.

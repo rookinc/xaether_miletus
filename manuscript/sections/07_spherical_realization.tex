@@ -1,184 +1,160 @@
-\section{Spherical Realization}
+\section{The Induced Three-Angle Spherical Realization}
 \label{sec:spherical}
 
-The polynomial incidence identity has a direct Euclidean consequence. The
-sector vectors given by the rows of \(M\) do not only form a finite incidence
-system; after centering and normalization, they realize a rigid spherical
-configuration. The purpose of the present section is to make explicit the
-passage
+Once the sector Gram matrix has been identified, the corresponding spherical
+geometry follows naturally. The purpose of this section is to pass from the
+quadratic overlap structure
 \[
-M
-\longrightarrow
 Q=MM^{\mathsf T}
-\longrightarrow
-\text{centered sector vectors}
-\longrightarrow
-\text{spherical code}.
+\]
+to a normalized Euclidean configuration. The result is a three-angle spherical
+code associated with the transport-induced sector system on
+\[
+\Gfifteen\cong \LP.
 \]
 
-\subsection{Centering the sector vectors}
+\subsection{Centered sector vectors}
 
 Let \(m_v\in\mathbb{R}^{30}\) denote the row of \(M\) corresponding to the
 vertex \(v\in V(\Gfifteen)\). Since each sector has the same cardinality, all
-row vectors have the same sum. It is therefore natural to subtract the common
-mean vector and pass to centered vectors.
-
-Let
+row vectors have the same coordinate sum. We therefore remove the trivial
+all-ones component by subtracting the mean vector
 \[
-\mu := \frac{1}{15}\sum_{v\in V(\Gfifteen)} m_v.
+\mu:=\frac{1}{15}\sum_{v\in V(\Gfifteen)} m_v.
 \]
 Define the centered sector vectors by
 \[
-\widetilde m_v := m_v-\mu.
+\widetilde m_v:=m_v-\mu.
 \]
 
 By construction,
 \[
-\sum_{v\in V(\Gfifteen)} \widetilde m_v = 0.
+\sum_{v\in V(\Gfifteen)} \widetilde m_v=0.
 \]
 So the centered vectors lie in the hyperplane orthogonal to the all-ones
-direction. This removes the trivial component of the incidence geometry and
-leaves only the nontrivial part of the configuration.
-
-\subsection{Normalization}
-
-To obtain a spherical configuration, we normalize the centered sector vectors to
-unit length. For each \(v\in V(\Gfifteen)\), let
-\[
-x_v := \frac{\widetilde m_v}{\|\widetilde m_v\|}.
-\]
-
-\begin{definition}[Thalean spherical realization]
-The \emph{Thalean spherical realization} is the set of normalized centered
-sector vectors
-\[
-\mathcal X = \{x_v\}_{v\in V(\Gfifteen)}.
-\]
-\end{definition}
-
-This definition makes the key point cleanly: the sphere is not added from
-outside. It is induced from the sector incidence structure by centering and
-normalization.
-
-\subsection{Dimension of the realization}
-
-The centered sector vectors lie in the hyperplane orthogonal to the all-ones
-direction, and therefore in a space of dimension at most \(14\). In the present
-construction, this is the nontrivial adjacency module of the core graph.
+direction.
 
 \begin{proposition}
-The centered sector vectors lie in a \(14\)-dimensional subspace, namely the
-hyperplane orthogonal to the all-ones vector.
+The centered sector vectors lie in a subspace of dimension at most \(14\).
 \end{proposition}
 
 \begin{proof}
-The vectors \(\widetilde m_v\) satisfy
+The vectors \(\widetilde m_v\) satisfy one linear relation,
 \[
-\sum_{v\in V(\Gfifteen)} \widetilde m_v = 0,
+\sum_{v\in V(\Gfifteen)} \widetilde m_v=0,
 \]
-so they lie in a codimension-one subspace obtained by removing the trivial
-all-ones direction. Since there are \(15\) core vertices, this centered space
-has dimension at most \(14\).
+so they lie in a codimension-one subspace of the \(15\)-dimensional row space.
+Equivalently, they lie in the hyperplane orthogonal to the all-ones vector.
 \end{proof}
 
-\subsection{The three-angle property}
+\subsection{Normalized vectors}
 
-The central geometric fact is that the normalized vectors form a
-three-angle spherical code. Their pairwise inner products take exactly three
-values, according to graph distance in \(\Gfifteen\).
+To obtain a spherical configuration, we normalize the centered vectors:
+\[
+x_v:=\frac{\widetilde m_v}{\|\widetilde m_v\|}.
+\]
+
+\begin{definition}[Induced spherical realization]
+The \emph{induced spherical realization} of the transport sector system is the
+set
+\[
+\mathcal X:=\{x_v\}_{v\in V(\Gfifteen)}
+\]
+of normalized centered sector vectors.
+\end{definition}
+
+This is a derived object: it is obtained from the transport-induced sector
+matrix \(M\) by centering and normalization. The sphere is therefore not an
+independent input, but a geometric consequence of the incidence law.
+
+\subsection{Inner products from the overlap matrix}
+
+Because \(Q=MM^{\mathsf T}\), all inner products among the uncentered row
+vectors are already known. Centering subtracts the trivial component, and
+normalization converts the centered Gram matrix into unit-vector inner
+products. The resulting values depend only on graph distance in the core.
 
 \begin{theorem}[Three-angle spherical realization]
+\label{thm:spherical}
 Let \(\{x_v\}_{v\in V(\Gfifteen)}\) be the normalized centered sector vectors.
-Then the set \(\mathcal X=\{x_v\}\) is a spherical code in the
-\(14\)-dimensional nontrivial adjacency module, and for distinct
-vertices \(u,v\in V(\Gfifteen)\),
+Then \(\mathcal X\) is a spherical code in a \(14\)-dimensional space, and for
+distinct vertices \(u,v\in V(\Gfifteen)\),
 \[
-\langle x_u,x_v\rangle \in
-\left\{
-\frac{37}{112},
--\frac{23}{112},
--\frac{38}{112}
-\right\},
+\langle x_u,x_v\rangle=
+\begin{cases}
+\frac{37}{112},& d(u,v)=1,\\[4pt]
+-\frac{23}{112},& d(u,v)=2,\\[4pt]
+-\frac{38}{112},& d(u,v)=3.
+\end{cases}
 \]
-with the value determined by the graph distance \(d(u,v)\) in
-\(\Gfifteen\cong \LP\).
 \end{theorem}
 
-Thus the normalized sector geometry depends only on the distance classes
-\[
-d(u,v)=1,2,3.
-\]
-This is the spherical counterpart of the overlap formula
-\[
-Q=14D_0+9D_1+5D_2+4D_3
-\]
-from the previous section.
+Thus the normalized sector geometry is completely determined by graph distance
+in \(\Gfifteen\cong \LP\). The spherical code has exactly three nontrivial
+inner products, corresponding to the three nonzero distance classes.
 
-\subsection{From the quadratic to the sphere}
+\subsection{Derivation from the quadratic identity}
 
-It is worth making the logic explicit. The sphere is not the starting point of
-the paper. It is the end product of a sequence of increasingly structured
-objects:
+The point of Theorem~\ref{thm:spherical} is not that a spherical picture can be
+drawn, but that the spherical realization is forced by the quadratic overlap
+law. The logical chain is:
 \[
-\text{thalion}
+\text{transport construction}
 \longrightarrow
-M
+\text{sector matrix }M
 \longrightarrow
 Q=MM^{\mathsf T}
 \longrightarrow
-\widetilde Q
+\text{centered Gram matrix}
 \longrightarrow
-\mathcal X.
+\text{spherical code}.
 \]
 
-The polynomial incidence theorem tells us that
+Since Section~\ref{sec:polynomial} proves
 \[
-Q = \coreadj^3+2\coreadj^2+2I.
+Q=A^3+2A^2+2I,
 \]
-Centering removes the trivial component. Normalization then converts the
-centered quadratic geometry into unit vectors on a sphere. In this sense, the
-spherical realization is the normalized geometric face of the cubic Thalean
-representation.
+the spherical configuration may be regarded as the normalized Euclidean form of
+that cubic incidence law.
 
-\subsection{Interpretation}
+\subsection{Geometric meaning}
 
-The spherical realization shows that the Thalean construction has genuine metric
-rigidity. The transport system does not merely generate a graph and an overlap
-table; it determines a Euclidean configuration with exact angle data.
-
-Several features are worth emphasizing:
+The induced spherical realization gives a compact geometric encoding of the
+sector overlaps. Several points are worth emphasizing.
 
 \begin{itemize}
-\item The realization is canonical: it is determined by the sector matrix \(M\).
-\item The realization is distance-controlled: inner products depend only on
-graph distance in the core.
-\item The realization is three-angular: only three nontrivial pairwise inner
-products occur.
-\item The realization is derived: it appears only after centering and
-normalization of the incidence data.
+\item It is canonical: it is determined by the sector matrix \(M\).
+\item It is distance-controlled: inner products depend only on graph distance in
+the quotient core.
+\item It is three-angular: exactly three nontrivial pairwise inner products
+occur.
+\item It is derived from the transport-induced incidence structure rather than
+introduced independently.
 \end{itemize}
 
-The result is therefore stronger than a visualization. It is an exact Euclidean
-avatar of the incidence law induced by the thalion.
+The spherical realization is therefore best viewed as a consequence of the main
+identity, not as a competing center of the paper.
 
-\subsection{What the sphere does not capture}
+\subsection{What this geometry does not capture}
 
-For all its rigidity, the spherical geometry still does not detect the cocycle
-carried by the signed lift. The quadratic overlap form and its spherical
-normalization are blind to the \(\ZZtwo\)-valued transport memory. This matters
-conceptually: the sphere captures the metric side of the construction, but not
-the full transport content. There remains a topological layer beyond the
-quadratic and spherical shadows.
+Although the induced spherical configuration is rigid, it does not exhaust the
+transport structure. The signed lift
+\[
+\Gthirty\to\Gfifteen
+\]
+carries a cocycle that is invisible to the quadratic overlap matrix and hence
+to the spherical realization derived from it. The sphere captures the metric
+side of the construction, but not the full lift data.
 
 \subsection{Summary}
 
 Starting from the sector matrix \(M\), we center and normalize its row vectors
-to obtain a spherical code in the \(14\)-dimensional nontrivial adjacency
-module. The resulting configuration has exactly three nontrivial inner products,
+to obtain a spherical code in a \(14\)-dimensional space. The resulting
+configuration has exactly three nontrivial inner products,
 \[
 \frac{37}{112},\qquad -\frac{23}{112},\qquad -\frac{38}{112},
 \]
-determined by graph distance in \(\Gfifteen\cong \LP\). In this sense, the
-Thalean quadratic closes on the sphere. The next section turns to the
-complementary invariant not seen by this quadratic picture: the cocycle in the
-signed lift.
+determined by graph distance in \(\Gfifteen\cong \LP\). This is the geometric
+consequence of the polynomial incidence identity. The next section turns to the
+companion signed-lift invariant that is not detected by this quadratic
+structure.

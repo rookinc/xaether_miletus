@@ -3,11 +3,25 @@
 
 Local transport systems on highly symmetric combinatorial objects often produce
 global structure far more rigid than their local definitions initially suggest.
-This paper studies such a phenomenon on the flag structure of the combinatorial
-dodecahedron. The present preprint is archived at Zenodo
-\cite{cave2026thalean}. From elementary local transport moves we obtain a
-connected $60$-vertex tetravalent chamber graph $\Gsixty$, which we call the
-\emph{Thalean graph}. This graph admits a natural quotient tower
+The present paper studies such a phenomenon on the flag structure of the
+combinatorial dodecahedron. The motivating question is simple:
+
+\begin{quote}
+What exact incidence geometry is induced on a quotient core by a local
+transport rule on dodecahedral flags?
+\end{quote}
+
+The answer is unexpectedly rigid. The transport construction yields a connected
+$60$-vertex tetravalent chamber graph
+\[
+\Gsixty,
+\]
+identified externally with the census graph
+\[
+\Gsixty\cong \mathrm{AT4val}[60,6]
+\]
+\cite{potocnik_graphsym_at4val606,houseofgraphs_graph52002}. This graph admits
+a natural quotient tower
 \[
 \Gsixty\to\Gthirty\to\Gfifteen,
 \]
@@ -15,96 +29,71 @@ and the deepest quotient is the line graph of the Petersen graph:
 \[
 \Gfifteen\cong \LP.
 \]
-This quotient provides the algebraic setting in which the deeper structure of
-the transport system becomes visible.
-
-The first main layer of the paper is incidence-geometric. Each vertex of the
-core graph determines a transport sector, and these sectors assemble into a
-$15\times 30$ sector--edge incidence matrix
+On this \(15\)-vertex core, the transport induces a sector system and a
+\(15\times 30\) sector--edge incidence matrix
 \[
 M.
 \]
-From this we form the central quadratic object of the paper,
+The central object of the paper is the corresponding Gram matrix
 \[
 Q:=MM^{\mathsf T},
 \]
-which we call the \emph{Thalean quadratic}. The entries of $Q$ record pairwise
-sector overlaps, so $Q$ is the Gram matrix of the sector system. The main
-theorem identifies this quadratic object with a cubic polynomial in the
-adjacency operator of the core:
-\[
-Q=MM^{\mathsf T}=\coreadj^3+2\coreadj^2+2I.
-\]
-Equivalently, the quadratic geometry of the sectors is completely determined by
-the cubic polynomial
-\[
-p(x)=x^3+2x^2+2
-\]
-applied to the adjacency matrix of $\LP$.
+which we call the \emph{Thalean quadratic}.
 
-The second main layer is metric. The sector system has strong regularity: each
-sector has size $14$, and each edge of the core lies in exactly $7$ sectors.
-After subtracting the common mean vector and normalizing, the $15$ sector
-vectors lie in the $14$-dimensional subspace orthogonal to the all-ones
-direction and form a spherical configuration with exactly three distinct
-nontrivial inner products. More precisely, if $u\neq v$ are vertices of
-$\Gfifteen$, then
+The main theorem identifies this quadratic object exactly as a cubic polynomial
+in the adjacency operator of the core:
 \[
-\langle x_u,x_v\rangle=
-\begin{cases}
-\frac{37}{112},& d(u,v)=1,\\[4pt]
--\frac{23}{112},& d(u,v)=2,\\[4pt]
--\frac{38}{112},& d(u,v)=3.
-\end{cases}
+Q=MM^{\mathsf T}=A^3+2A^2+2I.
 \]
-Thus the spherical geometry is completely determined by graph distance in the
-core. The sphere is not imposed externally; it is the normalized Euclidean
-realization of the quadratic overlap law.
+Equivalently, the sector overlap geometry on \(\Gfifteen\cong \LP\) is
+completely determined by graph distance. This is the main mathematical point of
+the paper: a local dodecahedral transport rule collapses, on a canonical small
+quotient core, to an exact cubic incidence law.
 
-A third layer persists beyond this quadratic and spherical picture. The
-intermediate quotient
+This theorem has two immediate consequences. First, after centering and
+normalization, the sector vectors yield a rigid spherical configuration in a
+\(14\)-dimensional space with exactly three nontrivial inner products. Second,
+the intermediate quotient
 \[
 \Gthirty\to\Gfifteen
 \]
-is a signed $2$-lift, and the induced edge-signing defines a
-$\ZZtwo$-valued cocycle on $\Gfifteen$. This cocycle determines a nontrivial
-class in
-\[
-H^1(\Gfifteen,\ZZtwo),
-\]
-is not realizable by any local rule, and in the current presentation admits a
-minimal support representative of size $6$. It is not detected by the quadratic
-sector observables. The construction therefore carries two complementary
-invariant layers: a metric layer encoded by the Thalean quadratic and its
-spherical realization, and a topological layer encoded by the cocycle and its
-loop holonomy.
+carries a signed \(2\)-lift and an associated nontrivial
+\(\ZZtwo\)-valued cocycle. The spherical configuration is a geometric
+consequence of the quadratic overlap law. The cocycle is a companion invariant
+of the lift and is not detected by \(Q\).
 
-We use the following terminology throughout. The overall local transport
-procedure on the dodecahedral flag structure is the \emph{Thalean
-construction}. The resulting $60$-vertex chamber graph is the \emph{Thalean
-graph}. The distinguished connective incidence law induced on the core graph
-will be called the \emph{thalion}. Within this language, the matrix $M$
-encodes the sector data of the thalion, and the Thalean quadratic
-\[
-Q=MM^{\mathsf T}
-\]
-records its overlap geometry.
+We use a small amount of project-specific terminology. The overall local
+transport procedure on the dodecahedral flag structure is the \emph{Thalean
+construction}. The resulting \(60\)-vertex chamber graph is the \emph{Thalean
+graph}. The transport-induced sector incidence structure on the core graph will
+be called the \emph{thalion}. The terminology is secondary to the mathematics:
+the paper is about an induced sector system on \(\LP\) and the exact identity
+satisfied by its Gram matrix.
 
-The contribution of the paper is therefore structural. A local transport rule
-on the combinatorial dodecahedron compresses to a Petersen line-graph core,
-induces a quadratic sector geometry governed by a cubic adjacency law, realizes
-that law as a rigid three-angle spherical configuration, and still retains a
-nonlocal cocycle invisible to the quadratic sector observables.
+The contribution of the paper is therefore structural rather than merely
+constructive. It is not just that a known graph appears from a dodecahedral
+transport process, but that the induced sector geometry on the quotient core is
+governed by the precise identity
+\[
+MM^{\mathsf T}=A^3+2A^2+2I.
+\]
+That identity is the spine of the paper. The spherical realization and the
+signed-lift cocycle are important, but they are best understood as secondary
+layers attached to this central incidence theorem.
+
+The present preprint is archived at Zenodo \cite{cave2026thalean}.
 
 The paper is organized as follows. Section~\ref{sec:construction} defines the
-Thalean construction and the resulting chamber graph. Section~\ref{sec:graph-core}
-describes the quotient tower and identifies the Petersen line-graph core.
-Section~\ref{sec:thalion-sector} introduces the thalion and its sector
-incidence matrix. Section~\ref{sec:quadratic} defines the Thalean quadratic,
-and Section~\ref{sec:polynomial} proves the polynomial incidence identity
+transport construction on dodecahedral flags and the resulting chamber graph.
+Section~\ref{sec:graph-core} identifies the quotient core
+\(\Gfifteen\cong \LP\). Section~\ref{sec:thalion-sector} defines the induced
+sector system and the matrix \(M\). Section~\ref{sec:quadratic} introduces the
+quadratic form \(Q=MM^{\mathsf T}\). Section~\ref{sec:polynomial} proves the
+main identity
 \[
-Q=\coreadj^3+2\coreadj^2+2I.
+Q=A^3+2A^2+2I.
 \]
-Section~\ref{sec:spherical} derives the spherical realization. Section~\ref{sec:cocycle}
-studies the signed lift and cocycle. The remaining sections synthesize the
-metric and topological aspects of the construction.
+Section~\ref{sec:spherical} derives the induced three-angle spherical
+realization. Section~\ref{sec:cocycle} studies the signed lift and the
+associated cocycle. The appendices record the finite data and computational
+verification supporting the construction and the theorem.

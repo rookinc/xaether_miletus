@@ -20,7 +20,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{Dodecahedral Transport, the Thalean Quadratic, and a Cubic Spherical Representation}
+\title{Dodecahedral Transport, Sector Geometry on $L(\mathrm{Petersen})$, and the Identity $MM^{\mathsf T}=A^3+2A^2+2I$}
 \author{
 Scott Allen Cave\\
 Matsqui Territory --- Abbotsford, BC, Canada\\
@@ -38,44 +38,36 @@ Preprint DOI: \href{https://doi.org/10.5281/zenodo.19043356}{10.5281/zenodo.1904
 \end{center}
 
 \begin{abstract}
-We introduce the Thalean construction, a local transport system on the flag
-structure of the combinatorial dodecahedron. Passing to opposite-edge chamber
-states produces a connected $60$-vertex tetravalent graph $\Gsixty$, the
-Thalean graph, with quotient tower
+We study a local transport system on the flags of the combinatorial
+dodecahedron and ask what exact incidence geometry survives on its quotient
+core. The construction yields a connected $60$-vertex tetravalent chamber graph
+\[
+\Gsixty\cong \mathrm{AT4val}[60,6],
+\]
+together with a quotient tower
 \[
 \Gsixty\to\Gthirty\to\Gfifteen,
-\]
-where the deepest quotient satisfies
-\[
+\qquad
 \Gfifteen\cong \LP.
 \]
-On this core we define a sector--edge incidence matrix $M$ and the associated
-Thalean quadratic
+On the core graph \(\Gfifteen\) we define a transport-induced sector system and
+its \(15\times 30\) sector--edge incidence matrix \(M\). The central result is
+that the corresponding Gram matrix
 \[
-Q:=MM^{\mathsf T}.
+Q:=MM^{\mathsf T}
 \]
-Our main structural result is the polynomial incidence identity
+is exactly the cubic polynomial
 \[
-Q=MM^{\mathsf T}=\coreadj^3+2\coreadj^2+2I,
+Q=A^3+2A^2+2I,
 \]
-where $\coreadj$ is the adjacency matrix of $\Gfifteen$. Thus the quadratic
-overlap geometry of the sector system is completely governed by a cubic
-polynomial in the adjacency operator of the Petersen line-graph core. After
-centering and normalization, the sector vectors form a rigid three-angle
-spherical configuration in the $14$-dimensional nontrivial adjacency module,
-with inner products
-\[
-\frac{37}{112},\qquad -\frac{23}{112},\qquad -\frac{38}{112}.
-\]
-Alongside this metric structure, the intermediate quotient
-\[
-\Gthirty\to\Gfifteen
-\]
-carries a signed $2$-lift whose associated $\ZZtwo$-valued cocycle is
-nontrivial and not detected by the quadratic sector geometry. In this sense,
-the Thalean construction separates into two complementary invariant layers: a
-metric layer of cubic spherical rigidity and a topological layer of cocyclic
-transport memory.
+where \(A\) is the adjacency matrix of \(\Gfifteen\). Equivalently, the sector
+overlaps are completely determined by graph distance in \(L(\mathrm{Petersen})\).
+After centering and normalization, the sector vectors yield a rigid
+three-angle spherical configuration in a \(14\)-dimensional space. Alongside
+this metric structure, the intermediate quotient \(\Gthirty\to\Gfifteen\)
+carries a signed \(2\)-lift and an associated nontrivial \(\ZZtwo\)-valued
+cocycle, giving a companion invariant not detected by the quadratic overlap
+geometry.
 \end{abstract}
 
 \tableofcontents

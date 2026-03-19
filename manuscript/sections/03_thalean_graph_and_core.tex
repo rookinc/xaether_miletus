@@ -1,37 +1,36 @@
-\section{The Thalean Graph and its Core}
+\section{The Transport Graph and the Quotient Core}
 \label{sec:graph-core}
 
-We now pass from the generative transport procedure to the resulting finite
-graphs. The first visible object is the $60$-vertex chamber graph produced by
-the Thalean construction. This graph is already highly structured: it is
-connected, tetravalent, arc-transitive, has diameter $6$, and contains
-nontrivial short-cycle data. More importantly, it admits a natural quotient
+We now pass from the local transport procedure to the resulting finite graphs.
+The first object produced by the construction is a \(60\)-vertex chamber graph
+\(\Gsixty\). This graph is connected, tetravalent, and admits a natural quotient
 tower
 \[
 \Gsixty \longrightarrow \Gthirty \longrightarrow \Gfifteen,
 \]
-whose deepest term is the line graph of the Petersen graph.
+whose deepest term is the line graph of the Petersen graph. The purpose of this
+section is to identify these quotient graphs and isolate the \(15\)-vertex core
+on which the main theorem is proved.
 
-\subsection{The $60$-vertex graph}
+\subsection{The \(60\)-vertex transport graph}
 
-Let $\Gsixty$ denote the graph obtained from the $60$ chamber states of the
-Thalean construction by joining two chamber states whenever they are related by
-a single admissible transport move. This is the primary transport graph of the
-paper, and we identify it with the Thalean graph.
+Let \(\Gsixty\) denote the graph obtained from the \(60\) chamber states of the
+transport construction by joining two chamber states whenever they are related
+by a single admissible transport move.
 
 \begin{proposition}
-The graph $\Gsixty$ is connected and $4$-regular.
+The graph \(\Gsixty\) is connected and \(4\)-regular.
 \end{proposition}
 
 \begin{proof}
 Each chamber state admits four elementary transport moves, so every vertex has
-degree $4$. Connectedness follows from the connectedness of the underlying flag
-transport system and is verified computationally.
+degree \(4\). Connectedness follows from the connectedness of the underlying
+flag transport system and is verified computationally.
 \end{proof}
 
-The graph $\Gsixty$ has the invariant package
+Computationally, \(\Gsixty\) has
 \[
-|V|=60,\qquad |E|=120,\qquad |\mathrm{Aut}(G)|=480,\qquad \mathrm{diam}(G)=6,
+|V|=60,\qquad |E|=120,\qquad \mathrm{diam}(\Gsixty)=6,
 \]
 with shell vector
 \[
@@ -39,7 +38,7 @@ with shell vector
 \]
 
 \begin{theorem}
-The graph $\Gsixty$ is isomorphic to the arc-transitive tetravalent graph
+The graph \(\Gsixty\) is isomorphic to the arc-transitive tetravalent graph
 \[
 \mathrm{AT4val}[60,6],
 \]
@@ -49,15 +48,14 @@ corresponds to \texttt{Graph52002} in the House of Graphs
 \end{theorem}
 
 \begin{proof}
-The transport construction yields a connected $4$-regular graph on $60$
+The transport construction yields a connected \(4\)-regular graph on \(60\)
 vertices with the invariant package above. Comparison with the arc-transitive
-census and canonical encodings identifies it as $\mathrm{AT4val}[60,6]$.
+census and canonical encodings identifies it as \(\mathrm{AT4val}[60,6]\).
 \end{proof}
 
-The point of this identification is not that the graph is newly discovered, but
-that the Thalean construction recovers a known census graph together with
-additional quotient, incidence, and cocycle structure not visible in the census
-label alone.
+This external identification is used only to anchor the transport graph. The
+main theorem of the paper does not concern the census graph as such, but the
+sector geometry induced on its quotient core.
 
 \subsection{The quotient tower}
 
@@ -65,20 +63,20 @@ The chamber graph admits two natural quotient steps:
 \[
 \Gsixty \longrightarrow \Gthirty \longrightarrow \Gfifteen.
 \]
-The first quotient arises from the double-cover structure in the chamber graph;
-the second is the deeper quotient relevant to the incidence and cocycle
-structure. In the present paper, the crucial endpoint is $\Gfifteen$.
+The first quotient arises from the double-cover structure in the chamber graph.
+The second is the quotient relevant to the induced sector geometry and the
+signed-lift cocycle. The crucial endpoint for the rest of the paper is
+\(\Gfifteen\).
 
-The quotient tower is best understood as an internal compression of the
-transport system. One begins with local chamber dynamics on $\Gsixty$, passes
-through the intermediate $30$-vertex layer, and reaches a $15$-vertex graph on
-which the algebraic and geometric structure of the construction becomes fully
-visible.
+Thus the quotient tower should be viewed as an internal compression of the
+transport system. One begins with chamber dynamics on \(\Gsixty\), passes
+through the intermediate \(30\)-vertex layer, and reaches a \(15\)-vertex graph
+on which the exact incidence law becomes visible.
 
 \subsection{The Petersen core}
 
 \begin{theorem}[Petersen core]
-The graph $\Gfifteen$ obtained as the deepest quotient of the Thalean
+The graph \(\Gfifteen\) obtained as the deepest quotient of the transport
 construction is isomorphic to the line graph of the Petersen graph:
 \[
 \Gfifteen \cong \LP.
@@ -86,45 +84,31 @@ construction is isomorphic to the line graph of the Petersen graph:
 \end{theorem}
 
 \begin{proof}
-The quotient construction yields a $15$-vertex $4$-regular graph with $30$
-edges. Explicit graph-isomorphism verification identifies it with $\LP$.
+The quotient construction yields a \(15\)-vertex \(4\)-regular graph with \(30\)
+edges. Explicit graph-isomorphism verification identifies it with \(\LP\).
 \end{proof}
 
-Under this identification, the vertices of $\Gfifteen$ may be regarded as the
-$15$ edges of the Petersen graph, and adjacency in $\Gfifteen$ records
+Under this identification, the vertices of \(\Gfifteen\) may be regarded as the
+\(15\) edges of the Petersen graph, and adjacency in \(\Gfifteen\) records
 incidence of those edges at a common endpoint.
 
 \subsection{Why the core matters}
 
-The appearance of $\LP$ is the structural hinge of the paper. The $60$-vertex
-graph is the transport object, but the $15$-vertex quotient is the algebraic
-core. It is on $\Gfifteen$ that the incidence matrix $M$ is defined, the
-Thalean quadratic
+The quotient
 \[
-Q := MM^{\mathsf T}
+\Gfifteen\cong \LP
 \]
-is formed, and the cubic identity
+is the algebraic core of the paper. It is on this graph that the transport
+construction induces a sector system, a sector--edge incidence matrix \(M\), and
+the overlap matrix
 \[
-Q = \coreadj^3 + 2\coreadj^2 + 2I
+Q:=MM^{\mathsf T}.
 \]
-is proved.
-
-The passage to $\Gfifteen$ is therefore not a loss of structure in any naive
-sense. Rather, it is the level at which the transport system becomes
-algebraically legible.
-
-\subsection{Summary}
-
-The outcome of the present section may be summarized as
+The main theorem identifies this matrix exactly as
 \[
-\text{Thalean construction}
-\longrightarrow
-\Gsixty
-\longrightarrow
-\Gthirty
-\longrightarrow
-\Gfifteen\cong \LP.
+Q=A^3+2A^2+2I.
 \]
-The graph $\Gsixty$ is the full chamber transport graph. The graph
-$\Gfifteen$ is its canonical compressed core. The next section introduces the
-thalion and the sector--edge incidence matrix on this core.
+
+The passage to \(\Gfifteen\) is therefore not a loss of structure, but the step
+at which the transport system becomes algebraically legible. The next section
+defines the induced sector incidence structure on this core.

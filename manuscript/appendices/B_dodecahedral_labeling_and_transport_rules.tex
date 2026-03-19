@@ -1,9 +1,9 @@
 \section{Dodecahedral Labeling and Transport Rules}
 \label{app:labeling}
 
-This appendix fixes the combinatorial conventions underlying the Thalean
-construction. Its purpose is to make the local input of the transport system
-explicit and reproducible.
+This appendix records the local combinatorial input of the transport
+construction. Its purpose is to make the finite data underlying the chamber
+graph \(\Gsixty\) explicit and reproducible.
 
 \subsection{The combinatorial dodecahedron}
 
@@ -22,10 +22,11 @@ where \(v\) lies on \(e\) and \(e\) lies on \(f\). The total number of flags is
 120.
 \]
 
-The Thalean construction begins on this flag space. The transport graph on
-\(60\) vertices is obtained only after passing to the opposite-edge quotient.
+The transport construction begins on this flag space. The \(60\)-vertex chamber
+graph is obtained only after quotienting by the opposite-edge identification
+described below.
 
-\subsection{Label sets}
+\subsection{Labeling conventions}
 
 For explicit computation, we fix label sets
 \[
@@ -34,18 +35,21 @@ E(\mathcal D)=\{e_1,\dots,e_{30}\},\qquad
 F(\mathcal D)=\{f_1,\dots,f_{12}\}.
 \]
 
-In the implementation, these labels are instantiated by concrete incidence
-tables. The essential requirement is consistency across the transport rules,
-quotient maps, and derived graph encodings.
+The implementation uses concrete incidence tables with these label classes. The
+essential requirement is that the same labeling be used consistently throughout
+the transport tables, quotient maps, graph encodings, and derived sector data.
 
 \subsection{Local incidence data}
 
 For each edge \(e\in E(\mathcal D)\), let
-
-\begin{itemize}
-\item \(\partial_V(e)=\{v,v'\}\) be its two incident vertices;
-\item \(\partial_F(e)=\{f,f'\}\) be its two incident faces.
-\end{itemize}
+\[
+\partial_V(e)=\{v,v'\}
+\]
+be its incident vertex pair, and let
+\[
+\partial_F(e)=\{f,f'\}
+\]
+be its incident face pair.
 
 For each face \(f\in F(\mathcal D)\), let
 \[
@@ -57,118 +61,142 @@ For each vertex \(v\in V(\mathcal D)\), let
 \[
 \partial_E(v)=\{e_{v,1},e_{v,2},e_{v,3}\}
 \]
-be the three incident edges, with the induced cyclic order from the local
-dodecahedral embedding.
+be the three incident edges, listed in the cyclic order induced by the local
+combinatorics of the dodecahedron.
 
-These cyclic orders determine the local transport rules.
+These cyclic orders determine the transport rules.
+
+\subsection{Indexed flag set}
+
+For computational purposes, the \(120\) flags are indexed by a fixed ordering
+\[
+\mathcal C=\{c_1,\dots,c_{120}\},
+\]
+where each \(c_i\) is a flag \((v,e,f)\). This indexed flag list is the level
+on which the transport rules are implemented.
+
+A representative example is:
+\[
+c_i=(v_a,e_b,f_c),
+\]
+with
+\[
+v_a\in \partial_V(e_b),\qquad e_b\in \partial_E(f_c).
+\]
+
+The full indexed list is stored in the artifact set associated with the
+manuscript.
 
 \subsection{Face transport}
 
 The first transport type moves within a common face while changing the incident
-edge and vertex in the locally prescribed way.
+edge and vertex according to the chosen cyclic rule.
 
 \begin{definition}[Face transport]
 Let \((v,e,f)\) be a flag. The \emph{face transport} move sends
 \[
 (v,e,f)\mapsto (v_f',e_f',f),
 \]
-where \(e_f'\) is the next admissible edge of the face \(f\) under the chosen
-local rule, and \(v_f'\) is the vertex of \(e_f'\) determined by the transport
-orientation.
+where \(e_f'\) is the next admissible edge of the face \(f\) under the fixed
+cyclic order, and \(v_f'\) is the endpoint of \(e_f'\) selected by the
+transport orientation.
 \end{definition}
 
-At the conceptual level, face transport keeps the face fixed and moves the
-chamber across the local incidence structure internal to that face.
+At the conceptual level, face transport keeps the face fixed and advances the
+chamber along the incidence structure internal to that face.
+
+A representative example has the form
+\[
+(v_a,e_b,f_c)\mapsto (v_{a'},e_{b'},f_c),
+\]
+where \(e_{b'}\) is the next face-admissible edge in the chosen cyclic order on
+\(\partial_E(f_c)\).
 
 \subsection{Vertex transport}
 
 The second transport type moves within a common vertex while changing the
-incident edge and face in the locally prescribed way.
+incident edge and face according to the chosen cyclic rule.
 
 \begin{definition}[Vertex transport]
 Let \((v,e,f)\) be a flag. The \emph{vertex transport} move sends
 \[
 (v,e,f)\mapsto (v,e_v',f_v'),
 \]
-where \(e_v'\) is the next admissible edge at the vertex \(v\) under the chosen
-local rule, and \(f_v'\) is the face incident with \(e_v'\) determined by the
+where \(e_v'\) is the next admissible edge at the vertex \(v\) under the fixed
+cyclic order, and \(f_v'\) is the face incident with \(e_v'\) determined by the
 transport orientation.
 \end{definition}
 
-At the conceptual level, vertex transport keeps the vertex fixed and moves the
-chamber through the local incidence structure around that vertex.
+At the conceptual level, vertex transport keeps the vertex fixed and advances
+the chamber through the local incidence structure around that vertex.
 
-\subsection{Flag indexing}
-
-For computational purposes, the \(120\) flags are indexed by a fixed ordering.
-This ordering may be given explicitly as a list
+A representative example has the form
 \[
-\{c_1,\dots,c_{120}\},
+(v_a,e_b,f_c)\mapsto (v_a,e_{b''},f_{c'}),
 \]
-where each \(c_i\) is a flag \((v,e,f)\). The transport rules may then be
-recorded as permutations or lookup tables on this indexed flag set.
-
-This indexing is the level at which the transport rules are implemented and
-verified. It also provides the interface between the combinatorial dodecahedron
-and the derived chamber graph.
+where \(e_{b''}\) is the next edge in the cyclic ordering of
+\(\partial_E(v_a)\).
 
 \subsection{Opposite-edge identification}
 
-The \(120\)-flag system contains a built-in twofold redundancy. Opposite local
-configurations along an edge determine equivalent chamber states for the
-purposes of the Thalean construction.
+The raw \(120\)-flag system contains a built-in twofold redundancy. Opposite
+local configurations across an edge determine equivalent chamber states for the
+purposes of the transport construction.
 
 \begin{definition}[Opposite-edge equivalence]
 Two flags are \emph{opposite-edge equivalent} if they represent opposite local
 states across the same dodecahedral edge under the transport identification
-rule used in the construction.
+used in the construction.
 \end{definition}
 
-The resulting equivalence relation partitions the \(120\) flags into \(60\)
-classes. These classes are the chamber states of the Thalean graph.
+This equivalence relation partitions the flag set into \(60\) classes.
 
 \begin{definition}[Chamber states]
-The vertices of the Thalean graph \(\Gsixty\) are the \(60\) equivalence
+The vertices of the transport graph \(\Gsixty\) are the \(60\) equivalence
 classes of flags under opposite-edge identification.
 \end{definition}
 
-\subsection{Transport graph generation}
+\subsection{Construction of the chamber graph}
 
-Once opposite-edge classes are fixed, the transport graph is generated by
+Once opposite-edge classes are fixed, the transport graph is obtained by
 declaring two chamber states adjacent whenever one is obtained from the other by
-a single admissible transport move induced from the flag level.
+a single admissible transport move at the flag level.
 
-Equivalently, if \([c]\) denotes the opposite-edge class of a flag \(c\), then
+Equivalently, if \([c]\) denotes the equivalence class of a flag \(c\), then
 \[
 [c]\sim[c']
 \quad\Longleftrightarrow\quad
-\text{there exists an admissible transport move } c\mapsto c'
-\text{ at the flag level.}
+\text{there exists an admissible transport move } c\mapsto c'.
 \]
 
-The resulting graph on \(60\) vertices is the Thalean graph \(\Gsixty\).
+This produces the \(60\)-vertex chamber graph
+\[
+\Gsixty.
+\]
 
-\subsection{Implementation artifacts}
+\subsection{Stored construction artifacts}
 
-The combinatorial input of the construction is recorded in machine-readable form
-through the following kinds of artifacts:
+The explicit finite realization of the construction is recorded in the artifact
+set through data of the following kinds:
 
 \begin{itemize}
 \item vertex--edge incidence tables for \(\mathcal D\);
 \item face boundary tables for \(\mathcal D\);
 \item the indexed flag list \(\{c_1,\dots,c_{120}\}\);
-\item face-transport and vertex-transport lookup tables on flags;
+\item face-transport lookup tables on flags;
+\item vertex-transport lookup tables on flags;
 \item the opposite-edge equivalence-class table producing the \(60\) chamber
 states.
 \end{itemize}
 
-These artifacts provide the explicit finite realization of the transport rules
-described abstractly in the body of the paper.
+These files provide the exact finite input from which the chamber graph and the
+subsequent quotient structures are computed.
 
 \subsection{Summary}
 
-This appendix fixes the combinatorial input of the Thalean construction: a
-labeled combinatorial dodecahedron, its flag set, the elementary local transport
-moves, and the opposite-edge quotient producing the \(60\) chamber states. The
-main body of the paper uses these ingredients abstractly; the present appendix
-records the structure that makes the construction reproducible.
+This appendix records the local combinatorial data behind the transport
+construction: the labeled dodecahedron, its indexed flag set, the face and
+vertex transport rules, and the opposite-edge quotient producing the chamber
+graph \(\Gsixty\). The main body of the paper uses these ingredients abstractly;
+the present appendix records them in the concrete form needed for
+reproducibility.

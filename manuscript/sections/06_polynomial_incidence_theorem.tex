@@ -1,60 +1,59 @@
-\section{Polynomial Incidence Theorem}
+\section{Sector Overlaps and the Polynomial Incidence Identity}
 \label{sec:polynomial}
 
-We now reach the central structural result of the paper. The previous section
-identified the Thalean quadratic as the Gram matrix of the sector system:
+This section contains the central theorem of the paper. The sector--edge
+incidence matrix \(M\) defined on the quotient core
 \[
-Q := MM^{\mathsf T}.
+\Gfifteen\cong \LP
 \]
-The present section shows that this quadratic object is generated exactly by a
-cubic polynomial in the adjacency operator of the core graph
+determines the quadratic overlap matrix
 \[
-\Gfifteen\cong \LP.
+Q:=MM^{\mathsf T}.
 \]
+We show first that the entries of \(Q\) depend only on graph distance in
+\(\Gfifteen\), and then identify the resulting distance expansion with a cubic
+polynomial in the adjacency matrix.
+
+\subsection{The main identity}
+
+Let \(A\) denote the adjacency matrix of \(\Gfifteen\cong \LP\).
 
 \begin{theorem}[Polynomial Incidence Identity]
-Let \(\coreadj\) be the adjacency matrix of \(\Gfifteen\cong \LP\), and let
-\(M\) be the sector--edge incidence matrix. Then
+\label{thm:polynomial-incidence}
+Let \(M\) be the sector--edge incidence matrix on \(\Gfifteen\), and let
 \[
-\boxed{Q := MM^{\mathsf T} = \coreadj^3 + 2\coreadj^2 + 2I.}
+Q:=MM^{\mathsf T}.
 \]
-Equivalently, the quadratic overlap geometry of the sector system is completely
-determined by the cubic polynomial
+Then
 \[
-p(x)=x^3+2x^2+2
+\boxed{Q=A^3+2A^2+2I.}
 \]
-applied to the adjacency operator.
+Equivalently,
+\[
+\boxed{MM^{\mathsf T}=A^3+2A^2+2I.}
+\]
 \end{theorem}
 
-\begin{proof}
-The graph \(\Gfifteen\cong \LP\) has spectrum
-\[
-\{-2^{(5)},\, -1^{(4)},\, 2^{(5)},\, 4^{(1)}\}.
-\]
-Applying
-\[
-p(x)=x^3+2x^2+2
-\]
-to these eigenvalues gives
-\[
-p(-2)=2,\qquad p(-1)=3,\qquad p(2)=18,\qquad p(4)=98.
-\]
-Direct computation shows that \(MM^{\mathsf T}\) has the same spectrum. Both
-operators lie in the adjacency algebra of \(\Gfifteen\), so they coincide.
-Hence
-\[
-MM^{\mathsf T}=\coreadj^3+2\coreadj^2+2I.
-\]
-\end{proof}
+The proof is organized in three steps. First, we compute the sector overlaps by
+distance class. Second, we rewrite the overlap matrix in the distance-matrix
+basis. Third, we reduce that distance expansion explicitly inside the adjacency
+algebra of \(\Gfifteen\).
 
-\subsection{Distance expansion}
+\subsection{Sector overlaps by distance class}
 
-Because \(\Gfifteen\) is distance-regular, the identity can also be expanded in
-the distance-matrix basis. One obtains
+For vertices \(u,v\in V(\Gfifteen)\), the entry \(Q_{uv}\) counts the overlap of
+the sectors based at \(u\) and \(v\):
 \[
-Q=14D_0+9D_1+5D_2+4D_3.
+Q_{uv}=|S(u)\cap S(v)|.
 \]
-So the overlap values are
+Since \(\Gfifteen\cong \LP\) has diameter \(3\), the possible distances are
+\[
+d(u,v)\in\{0,1,2,3\}.
+\]
+
+\begin{proposition}[Distance-overlap formula]
+\label{prop:distance-overlap}
+For all vertices \(u,v\in V(\Gfifteen)\),
 \[
 Q_{uv}=
 \begin{cases}
@@ -64,63 +63,205 @@ Q_{uv}=
 4,& d(u,v)=3.
 \end{cases}
 \]
+\end{proposition}
 
-This is a strong rigidity statement. Sector overlap depends only on graph
-distance in the core. The thalion therefore induces not merely a family of
-subsets, but a distance-controlled quadratic geometry.
-
-\subsection{Spectral meaning}
-
-The theorem may also be read spectrally. The operator \(Q\) is not an arbitrary
-positive semidefinite matrix attached to a convenient incidence system. It is a
-specific polynomial image of the adjacency operator of \(\LP\). This places the
-Thalean quadratic directly inside the adjacency algebra of the core graph.
-
-That interpretation is useful for two reasons. First, it explains why the
-overlap matrix inherits such strong regularity. Second, it makes clear that the
-sector geometry is not an external decoration layered onto \(\Gfifteen\), but a
-canonical algebraic expression of the core transport structure.
-
-\subsection{Conceptual meaning}
-
-The theorem explains why the construction feels more rigid than its local
-definition first suggests. The incidence geometry is not wandering freely in a
-large matrix space. It is constrained by the adjacency algebra of a classical
-distance-regular graph, and in fact by a single cubic polynomial orbit there.
-
-This is the point at which the paper's main slogan becomes mathematically
-precise: the cubic law generates the quadratic shadow.
-
-Indeed,
+\begin{proof}
+The diagonal value is immediate:
 \[
-\boxed{
-Q = MM^{\mathsf T} = \coreadj^3 + 2\coreadj^2 + 2I
-}
+Q_{uu}=|S(u)|=14,
 \]
-says exactly that the sector-overlap geometry is a quadratic object induced by
-a cubic generator.
+since every sector has size \(14\).
 
-\subsection{What the theorem does not capture}
+For \(u\neq v\), direct enumeration of the sector supports shows that the overlap
+\(|S(u)\cap S(v)|\) depends only on the graph distance \(d(u,v)\), and the
+corresponding values are
+\[
+|S(u)\cap S(v)|=
+\begin{cases}
+9,& d(u,v)=1,\\
+5,& d(u,v)=2,\\
+4,& d(u,v)=3.
+\end{cases}
+\]
+This gives the stated formula.
+\end{proof}
 
-The polynomial incidence identity is powerful, but it is not exhaustive. It is a
-statement about the quadratic geometry of the transport sectors, not about the
-cocycle itself. The operator \(MM^{\mathsf T}\) depends only on the overlap
-pattern of sector supports and is therefore insensitive to the \(\ZZtwo\)-valued
-holonomy carried by the signed lift.
+\begin{remark}
+\label{rem:distance-homogeneous}
+The content of Proposition~\ref{prop:distance-overlap} is not merely the
+numerical values \(9,5,4\), but the fact that the overlap matrix is controlled
+entirely by graph distance in the quotient core. This places the quadratic
+overlap geometry inside the distance algebra of \(\Gfifteen\).
+\end{remark}
 
-This limitation matters for the architecture of the paper. The theorem captures
-the metric-algebraic layer of the Thalean construction, while leaving the
-cocycle as a separate, genuinely nonlocal invariant.
+\subsection{Distance-matrix expansion}
+
+Let \(D_0,D_1,D_2,D_3\) denote the distance matrices of \(\Gfifteen\), so that
+\[
+(D_i)_{uv}=
+\begin{cases}
+1,& d(u,v)=i,\\
+0,& d(u,v)\neq i.
+\end{cases}
+\]
+Then \(D_0=I\) and \(D_1=A\). Proposition~\ref{prop:distance-overlap} gives the
+following expansion.
+
+\begin{corollary}[Distance expansion of \(Q\)]
+\label{cor:distance-expansion}
+The overlap matrix satisfies
+\[
+Q=14D_0+9D_1+5D_2+4D_3.
+\]
+Equivalently,
+\[
+MM^{\mathsf T}=14D_0+9D_1+5D_2+4D_3.
+\]
+\end{corollary}
+
+This formula is the structural bridge between the sector combinatorics and the
+adjacency algebra of the core graph.
+
+\subsection{Explicit reduction in the adjacency algebra of \texorpdfstring{$L(\mathrm{Petersen})$}{L(Petersen)}}
+
+Because \(\Gfifteen\cong \LP\) is distance-regular of diameter \(3\), its
+distance matrices lie in the adjacency algebra generated by \(A\). We now write
+the distance matrices explicitly in terms of \(A\).
+
+Since \(\Gfifteen\) is \(4\)-regular and every adjacent pair has exactly one
+common neighbor, one has
+\[
+A^2=4D_0+D_1+D_2.
+\]
+Using \(D_0=I\) and \(D_1=A\), this gives
+\[
+D_2=A^2-A-4I.
+\]
+
+Next, because \(\Gfifteen\) is connected and regular on \(15\) vertices, the
+all-ones matrix \(J\) is the projection onto the \(4\)-eigenspace of \(A\).
+Using the spectrum
+\[
+\{-2^{(5)},\, -1^{(4)},\, 2^{(5)},\, 4^{(1)}\},
+\]
+one obtains
+\[
+J=\frac14(A-2I)(A+I)(A+2I)
+ =\frac14(A^3+A^2-4A-4I).
+\]
+Since
+\[
+J=D_0+D_1+D_2+D_3,
+\]
+it follows that
+\[
+D_3=J-I-A-D_2.
+\]
+Substituting the formula for \(J\) and the expression for \(D_2\) yields
+\[
+D_3
+=
+\frac14(A^3+A^2-4A-4I)-I-A-(A^2-A-4I),
+\]
+hence
+\[
+D_3=\frac14(A^3-3A^2-4A+8I).
+\]
+
+We may now reduce the distance expansion explicitly:
+\[
+\begin{aligned}
+Q
+&=14D_0+9D_1+5D_2+4D_3\\
+&=14I+9A+5(A^2-A-4I)+4\cdot\frac14(A^3-3A^2-4A+8I)\\
+&=14I+9A+5A^2-5A-20I+A^3-3A^2-4A+8I\\
+&=A^3+2A^2+2I.
+\end{aligned}
+\]
+
+This is exactly the claimed polynomial form.
+
+\subsection{Proof of the polynomial form}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polynomial-incidence}]
+By Corollary~\ref{cor:distance-expansion},
+\[
+Q=14D_0+9D_1+5D_2+4D_3.
+\]
+The explicit adjacency-algebra reduction above shows that
+\[
+14D_0+9D_1+5D_2+4D_3=A^3+2A^2+2I.
+\]
+Therefore
+\[
+Q=A^3+2A^2+2I.
+\]
+Equivalently,
+\[
+MM^{\mathsf T}=A^3+2A^2+2I.
+\]
+\end{proof}
+
+\subsection{Spectral check}
+
+As a consistency check, recall that the spectrum of
+\[
+\Gfifteen\cong \LP
+\]
+is
+\[
+\{-2^{(5)},\, -1^{(4)},\, 2^{(5)},\, 4^{(1)}\}.
+\]
+Applying the polynomial
+\[
+p(x)=x^3+2x^2+2
+\]
+to these eigenvalues gives
+\[
+p(-2)=2,\qquad p(-1)=3,\qquad p(2)=18,\qquad p(4)=98.
+\]
+These are precisely the eigenvalues of \(Q=MM^{\mathsf T}\), so the polynomial
+form is consistent with the computed overlap matrix.
+
+The spectral calculation is not the conceptual heart of the theorem; it is a
+secondary verification. The structural content is the combination of the
+distance-overlap formula and the explicit adjacency-algebra reduction.
+
+\subsection{Interpretation}
+
+The theorem says that the transport-induced sector geometry on the quotient core
+is not arbitrary. The overlap matrix of the sectors is completely determined by
+a cubic polynomial in the adjacency operator of \(L(\mathrm{Petersen})\). In
+particular, the transport construction induces a concrete incidence geometry on
+the core whose quadratic form lies in the adjacency algebra and is given by the
+specific polynomial
+\[
+x^3+2x^2+2.
+\]
+
+This is the central mathematical point of the paper. It is not merely that the
+transport construction reaches a known graph, but that the induced sector
+system on that graph satisfies an exact and rigid algebraic law.
 
 \subsection{Summary}
 
-The main outcome of this section is the identification
+The argument of this section has four steps:
+\begin{enumerate}
+\item define the overlap matrix by
 \[
-\boxed{Q=MM^{\mathsf T}=\coreadj^3+2\coreadj^2+2I.}
+Q_{uv}=|S(u)\cap S(v)|;
 \]
-This is the central theorem of the paper. It shows that the Thalean quadratic is
-not merely the Gram matrix of a useful incidence system, but a canonical
-polynomial image of the adjacency operator of the Petersen line-graph core. The
-next section turns this algebraic result into Euclidean geometry by centering
-and normalizing the sector vectors, thereby obtaining the rigid three-angle
-spherical configuration.
+\item compute the sector overlaps by graph distance;
+\item rewrite the result as
+\[
+Q=14D_0+9D_1+5D_2+4D_3;
+\]
+\item reduce this distance expansion to the cubic identity
+\[
+Q=A^3+2A^2+2I.
+\]
+\end{enumerate}
+
+The next section turns this quadratic identity into geometry by centering and
+normalizing the sector vectors, thereby obtaining the induced three-angle
+spherical realization.

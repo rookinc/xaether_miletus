@@ -1,44 +1,49 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-Starting from a local transport system on the flag structure of the
-combinatorial dodecahedron, we obtain a connected \(60\)-vertex tetravalent
-chamber graph, the Thalean graph, externally identifiable as
-\(\mathrm{AT4val}[60,6]\). This graph admits a canonical quotient tower whose
-deepest term is the \(15\)-vertex line graph of the Petersen graph:
+We have studied a local transport rule on the flags of the combinatorial
+dodecahedron and asked what exact incidence geometry survives on its quotient
+core. The answer is that the construction yields a finite chamber graph
 \[
-\Gsixty\longrightarrow\Gthirty\longrightarrow\Gfifteen\cong \LP.
+\Gsixty,
 \]
+a quotient tower
+\[
+\Gsixty\to\Gthirty\to\Gfifteen,
+\]
+and a canonical \(15\)-vertex core
+\[
+\Gfifteen\cong \LP
+\]
+on which the induced sector system satisfies an exact cubic overlap law.
 
-On this core, the construction induces a distinguished connective incidence
-law, the thalion, together with a sector--edge incidence matrix \(M\). From
-\(M\) we form the Thalean quadratic
+More precisely, if \(M\) denotes the sector--edge incidence matrix on
+\(\Gfifteen\), then its Gram matrix
 \[
-Q := MM^{\mathsf T}.
+Q:=MM^{\mathsf T}
 \]
-The central theorem of the paper identifies this quadratic object with a cubic
-polynomial in the adjacency operator of the core:
+satisfies the identity
 \[
-Q = MM^{\mathsf T} = \coreadj^3 + 2\coreadj^2 + 2I.
+Q=A^3+2A^2+2I.
 \]
+This is the central theorem of the paper. It shows that the transport-induced
+sector geometry on the quotient core is governed by a specific polynomial in
+the adjacency operator of \(L(\mathrm{Petersen})\).
 
-After centering and normalization, this quadratic geometry yields a rigid
-three-angle spherical configuration in the \(14\)-dimensional nontrivial
-adjacency module. At the same time, the construction supports a nontrivial
-signed \(2\)-lift
+Two further structures accompany this theorem. First, centering and normalizing
+the row vectors of \(M\) yields a rigid three-angle spherical configuration in
+a \(14\)-dimensional space. Second, the intermediate quotient
 \[
 \Gthirty\to\Gfifteen
 \]
-and an associated \(\ZZtwo\)-valued cocycle detected by loop holonomy. This
-cocycle is invisible to the quadratic overlap geometry and survives as a
-separate global invariant.
+defines a signed \(2\)-lift and an associated nontrivial \(\ZZtwo\)-valued
+cocycle. These record, respectively, a geometric consequence and a companion
+lift invariant of the transport construction.
 
-The contribution of the paper is therefore structural. A local transport rule
-on the combinatorial dodecahedron compresses to a canonical Petersen line-graph
-core, induces a cubic-generated quadratic geometry on that core, realizes that
-geometry as a rigid spherical code, and still retains a nonlocal cocyclic
-transport invariant beyond the reach of the quadratic data.
-
-Taken together, these results show that the Thalean construction carries two
-complementary invariant layers: one metric and one topological. Their
-coexistence is the central mathematical content of the paper.
+The paper is therefore not simply about constructing a known graph. Its main
+point is that local dodecahedral transport induces, on a canonical quotient
+core, an exact and rigid incidence law:
+\[
+MM^{\mathsf T}=A^3+2A^2+2I.
+\]
+That identity is the mathematical center of the work.
