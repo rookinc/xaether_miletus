@@ -1,91 +1,286 @@
-\section{Signed Lift and Cocycle Data}
+\section{Signed-Lift and Cocycle Data}
+\label{app:cocycle-data}
 
-This appendix records the signed-lift layer and the cocycle data used in the Thalean construction. Its purpose is twofold: first, to make explicit the discrete sign structure carried by the relevant transport system; second, to separate proof-level statements from computational realizations and data conventions.
-
-\subsection{Signed Lift Framework}
-
-Let $G$ denote the core graph under study, and let $\widetilde{G}$ denote a signed lift or covering structure encoding an additional $\{\pm 1\}$-valued layer on the relevant incidence data. Concretely, one may think of this as assigning a sign to each admissible transport relation, edge class, or sector transition appearing in the construction.
-
-The signed lift is not introduced as an auxiliary decoration only. Rather, it is part of the mechanism by which the incidence law becomes rigid enough to support the quadratic formalism described in the main body of the paper.
-
-\subsection{Cocycle Convention}
-
-We model the sign structure by a $\{\pm 1\}$-valued cocycle
+This appendix records the finite data underlying the signed lift
 \[
-\sigma : \mathcal{R} \to \{\pm 1\},
+\Gthirty\to\Gfifteen
 \]
-where $\mathcal{R}$ denotes the chosen relation set. Depending on the presentation, $\mathcal{R}$ may be:
+and the associated \(\ZZtwo\)-valued cocycle
+\[
+\eps:E(\Gfifteen)\to\ZZtwo.
+\]
+Its purpose is to make the cocycle layer of the Thalean construction directly
+inspectable. The main text gives the conceptual and cohomological
+interpretation; the present appendix collects the concrete edge-level data used
+to verify it.
+
+\subsection{Base graph indexing}
+
+Let
+\[
+\Gfifteen\cong \LP
+\]
+be the core graph, with vertex set
+\[
+V(\Gfifteen)=\{u_1,\dots,u_{15}\}
+\]
+and edge set
+\[
+E(\Gfifteen)=\{a_1,\dots,a_{30}\}.
+\]
+
+This indexing is the one used throughout the finite data of the paper. The same
+ordering of edges is used for the adjacency matrix of \(\Gfifteen\), the
+sector--edge incidence matrix \(M\), the cocycle \(\eps\), and the
+switching-class representatives and holonomy tables recorded below.
+
+\subsection{The signed lift}
+
+The intermediate quotient
+\[
+\Gthirty\to\Gfifteen
+\]
+is a \(2\)-sheeted lift. Each vertex \(u_i\in V(\Gfifteen)\) has a fiber of
+size \(2\), which we denote
+\[
+u_i^+,\quad u_i^-.
+\]
+
+Each edge \(a_j=\{u_r,u_s\}\in E(\Gfifteen)\) lifts in one of two ways:
+
 \begin{itemize}
-    \item the edge set of a quotient graph,
-    \item a set of oriented transport moves,
-    \item a set of sector adjacencies,
-    \item or another canonically defined family of local incidence relations.
+\item \emph{parallel}:
+\[
+u_r^+\sim u_s^+,\qquad u_r^-\sim u_s^-;
+\]
+\item \emph{crossed}:
+\[
+u_r^+\sim u_s^-,\qquad u_r^-\sim u_s^+.
+\]
 \end{itemize}
 
-The essential point is that $\sigma$ records whether a local relation contributes with positive or negative sign in the lifted or signed realization.
-
-When the construction is expressed cohomologically, $\sigma$ may be viewed as a $1$-cochain, and changes of local sign convention correspond to coboundary modifications. In that language, the computationally meaningful object is not necessarily a single raw sign table, but its switching class or induced cohomology class.
-
-\subsection{Compatibility with the Thalion}
-
-The thalion, as defined in the main text, is the distinguished connective relation law governing the incidence matrix $M$. The sign data encoded by $\sigma$ are compatible with the thalion when they satisfy the following principle:
-
-\begin{quote}
-A signed local relation is admissible only when its sign assignment preserves the coherence of the incidence structure selected by the thalion.
-\end{quote}
-
-In practice, this means that the cocycle data are not arbitrary labels. They are constrained by transport closure, overlap consistency, and the requirement that the induced matrix constructions remain well defined.
-
-\subsection{Relation to the Quadratic Form}
-
-The quadratic form
+The lift type of each base edge is recorded explicitly in the machine-readable
+artifact set for the manuscript. In tabular form, the lift data is naturally
+organized as
 \[
-Q = MM^{T}
+\begin{array}{c|c|c}
+\text{base edge} & \text{endpoints in }\Gfifteen & \text{lift type} \\
+\hline
+a_1 & \{u_{r_1},u_{s_1}\} & \text{parallel/crossed} \\
+a_2 & \{u_{r_2},u_{s_2}\} & \text{parallel/crossed} \\
+\vdots & \vdots & \vdots \\
+a_{30} & \{u_{r_{30}},u_{s_{30}}\} & \text{parallel/crossed}
+\end{array}
 \]
-is built from incidence data that may already include the effect of the signed lift. Thus the cocycle influences $Q$ either directly, through signed rows of $M$, or indirectly, through the admissibility conditions determining which rows appear.
 
-Accordingly, part of the rigidity observed in $Q$ may be interpreted as a shadow of the cocycle structure. A key computational task is therefore to determine which features of $Q$ are:
+\subsection{Sign function and cocycle}
+
+The signed lift is equivalently encoded by a sign function
+\[
+\sig:E(\Gfifteen)\to\{\pm1\},
+\]
+where
+\[
+\sig(a_j)=
+\begin{cases}
++1,& \text{if }a_j\text{ lifts in parallel},\\
+-1,& \text{if }a_j\text{ lifts crossed}.
+\end{cases}
+\]
+
+Passing to \(\ZZtwo\), define
+\[
+\eps(a_j)=
+\begin{cases}
+0,& \sig(a_j)=+1,\\
+1,& \sig(a_j)=-1.
+\end{cases}
+\]
+
+Thus the cocycle is recorded as a vector
+\[
+(\eps(a_1),\dots,\eps(a_{30}))\in\ZZtwo^{30}.
+\]
+
+This vector is the basic finite encoding of the transport memory carried by the
+signed lift. In the typeset presentation it may be given as a compact table,
+while the complete edge-by-edge data is preserved in the corresponding artifact
+files.
+
+\subsection{Switching equivalence}
+
+The cocycle is defined intrinsically only up to switching at vertices. A
+switching function
+\[
+\phi:V(\Gfifteen)\to\ZZtwo
+\]
+acts on edge values by
+\[
+\eps'(uv)=\eps(uv)+\phi(u)+\phi(v)\pmod 2.
+\]
+
+Thus two cocycle representatives are considered equivalent if they differ by
+such a vertex switch. The switching class of the cocycle is the invariant
+object attached to the lift.
+
+The artifact set records:
+
 \begin{itemize}
-    \item invariant under switching,
-    \item dependent on the chosen representative cocycle,
-    \item or determined purely by the underlying unsigned incidence geometry.
+\item the raw cocycle representative extracted from the lift;
+\item the switched representatives used in computation;
+\item the preferred representative used in the manuscript.
 \end{itemize}
 
-\subsection{Data Recorded in This Appendix}
+\subsection{Tree gauge}
 
-For reproducibility, this appendix is the natural place to record the following items when finalized:
+A convenient normal form is obtained by fixing a spanning tree
+\[
+T\subseteq \Gfifteen
+\]
+and switching so that every tree edge has cocycle value \(0\). This is the tree
+gauge used in the cocycle analysis.
+
+In tree gauge, one has
+\[
+\eps(e)=0\qquad\text{for all }e\in E(T),
+\]
+and the support of the cocycle is concentrated on the non-tree edges. A compact
+description is therefore
+\[
+\mathrm{supp}(\eps_T)=\{a_{j_1},a_{j_2},\dots,a_{j_m}\},
+\]
+where \(\eps_T\) denotes the tree-gauge representative.
+
+This gauge makes the nontriviality of the cocycle directly visible in terms of
+fundamental cycles.
+
+\subsection{Fundamental cycles}
+
+Once a spanning tree \(T\) is fixed, each non-tree edge \(a_j\notin E(T)\)
+determines a unique fundamental cycle
+\[
+C_j\subseteq \Gfifteen.
+\]
+
+In tree gauge, the holonomy parity of \(C_j\) is exactly
+\[
+\omega(C_j)=\eps_T(a_j).
+\]
+
+Thus the support of the cocycle is directly visible in the
+fundamental-cycle basis. The holonomy data is most naturally summarized in a
+table of the form
+\[
+\begin{array}{c|c|c}
+\text{non-tree edge} & \text{fundamental cycle} & \omega(C_j) \\
+\hline
+a_{j_1} & C_{j_1} & 0/1 \\
+a_{j_2} & C_{j_2} & 0/1 \\
+\vdots & \vdots & \vdots
+\end{array}
+\]
+
+\subsection{Minimal support representative}
+
+Up to switching equivalence, the Thalean cocycle admits a representative of
+minimal support size \(6\). In other words, there is a representative
+\(\eps_{\min}\) in the switching class of \(\eps\) such that
+\[
+|\mathrm{supp}(\eps_{\min})|=6.
+\]
+
+The support set of this representative is recorded explicitly in the
+machine-readable artifact set. This shows that the cocycle is sparse in a
+suitable gauge, but not eliminable.
+
+\subsection{Holonomy table}
+
+To make the cocycle directly testable, it is useful to record sample cycles and
+their holonomy values. The natural format is
+\[
+\begin{array}{c|c}
+\text{cycle }C & \omega(C)=\sum_{e\in C}\eps(e)\pmod 2 \\
+\hline
+C_1 & 0/1 \\
+C_2 & 0/1 \\
+\vdots & \vdots
+\end{array}
+\]
+
+The most informative examples are:
+
 \begin{itemize}
-    \item the indexing convention for the signed relations,
-    \item the explicit sign table or cocycle table,
-    \item the definition of any switching moves used in normalization,
-    \item representative lifted cycles or transport paths,
-    \item summary counts of positive and negative relations,
-    \item and any reduced canonical representative chosen for display.
+\item the fundamental cycles associated with the chosen tree gauge;
+\item short cycles in \(\Gfifteen\);
+\item any distinguished cycles used to witness nontrivial holonomy.
 \end{itemize}
 
-If multiple equivalent cocycles arise, one may list a preferred representative together with the equivalence rule used to identify the others.
+Together, these computations provide direct evidence that the cocycle is not a
+coboundary.
 
-\subsection{Cycle Constraints}
+\subsection{Cohomological verification}
 
-A cocycle becomes mathematically meaningful only through its behavior on closed walks, transport loops, or other recursive relation patterns. The relevant obstruction data are therefore read off from cycle evaluations.
-
-Given a closed relation loop $\gamma$, one forms the product
+The nontriviality claim
 \[
-\sigma(\gamma) = \prod_{r \in \gamma} \sigma(r),
+[\eps]\neq 0\in H^1(\Gfifteen,\ZZtwo)
 \]
-with the convention that the product is taken over the ordered local relations traversed by the loop. Loops with negative evaluation detect a nontrivial sign obstruction and often signal the presence of a genuinely twisted lift.
+is verified in finite form in several equivalent ways:
 
-These cycle evaluations are especially useful because they survive local rewriting more robustly than raw sign tables. They are therefore among the most informative invariants to preserve in computational summaries.
+\begin{itemize}
+\item by exhibiting a cycle with odd holonomy;
+\item by recording a tree-gauge representative with nonempty support;
+\item by checking that \(\eps\) does not lie in the coboundary subspace.
+\end{itemize}
 
-\subsection{Recommended Final Contents}
+A linear-algebra formulation is particularly convenient. Let \(B\) be the
+vertex-edge incidence matrix of \(\Gfifteen\) over \(\ZZtwo\). Then \(\eps\) is
+a coboundary if and only if it lies in the column space of \(B^{\mathsf T}\).
+The computational verification shows that this is not the case.
 
-As the manuscript matures, this appendix should be updated to include:
-\begin{enumerate}
-    \item a concise definition of the relation set $\mathcal{R}$ actually used,
-    \item the final cocycle representative $\sigma$,
-    \item a normalization or switching convention,
-    \item a table of cycle evaluations on a chosen generating family,
-    \item and a short statement explaining how these data feed into the construction of $M$ and hence into $Q$.
-\end{enumerate}
+\subsection{Failure of local determination}
 
-In this way Appendix~D functions as the bridge between abstract incidence language and the discrete signed data produced by computation.
+The body of the paper proves that the cocycle cannot be recovered from any
+finite-radius automorphism-invariant local rule on edges of \(\Gfifteen\). The
+finite data supporting this claim is simple:
+
+\begin{itemize}
+\item \(\Gfifteen\) is edge-transitive;
+\item rooted local edge neighborhoods of fixed radius are isomorphic;
+\item the cocycle nevertheless takes both values \(0\) and \(1\).
+\end{itemize}
+
+In particular, there exist edges \(a_i,a_j\in E(\Gfifteen)\) such that
+\[
+\eps(a_i)\neq \eps(a_j),
+\]
+even though the corresponding rooted local edge neighborhoods are isomorphic.
+This confirms that the cocycle is not determined by local edge data on the core
+graph.
+
+\subsection{Machine-readable artifacts}
+
+The signed-lift and cocycle data is organized through discrete artifact files,
+including:
+
+\begin{itemize}
+\item \texttt{signed\_lift\_edges.json},
+\item \texttt{cocycle\_vector.csv},
+\item \texttt{tree\_gauge\_representative.csv},
+\item \texttt{fundamental\_cycle\_holonomy.csv},
+\item \texttt{cocycle\_linear\_check.txt}.
+\end{itemize}
+
+Together, these files provide the full explicit finite realization of the
+signed-lift layer used in the paper.
+
+\subsection{Summary}
+
+This appendix records the explicit data behind the cocycle layer of the Thalean
+construction: the signed \(2\)-lift
+\[
+\Gthirty\to\Gfifteen,
+\]
+the edge signing \(\sig\), the \(\ZZtwo\)-valued cocycle \(\eps\),
+switching-class representatives, support sets, and holonomy computations. Its
+purpose is to make the paper's topological claims as directly checkable as the
+incidence and spherical claims recorded in the previous appendix.

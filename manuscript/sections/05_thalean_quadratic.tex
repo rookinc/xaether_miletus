@@ -34,7 +34,8 @@ By definition,
 Q_{uv}=\sum_{e} M_{u,e}M_{v,e}.
 \]
 For a given edge \(e\), the product \(M_{u,e}M_{v,e}\) is equal to \(1\) if and
-only if \(e\in S(u)\cap S(v)\), and is \(0\) otherwise.
+only if \(e\in S(u)\cap S(v)\), and is \(0\) otherwise. Summing over all edges
+counts the common elements of the two sectors.
 \end{proof}
 
 Thus \(Q\) is the sector-overlap matrix of the thalion.
@@ -44,8 +45,8 @@ Thus \(Q\) is the sector-overlap matrix of the thalion.
 The matrix \(Q=MM^{\mathsf T}\) is the canonical quadratic form associated with
 the sector system. As a Gram matrix, it records the inner products of the
 sector vectors. As an overlap matrix, it records the intersection sizes of
-sectors. As a quadratic shadow, it expresses the incidence law of the thalion
-in symmetric metric form.
+sectors. In this sense, it is the first metric object naturally induced by the
+transport data.
 
 In particular, the diagonal entries record sector size:
 \[
@@ -55,6 +56,14 @@ The off-diagonal entries record pairwise overlap:
 \[
 Q_{uv}=|S(u)\cap S(v)|,\qquad u\neq v.
 \]
+
+The passage
+\[
+M \longmapsto Q=MM^{\mathsf T}
+\]
+forgets the individual edge coordinates and retains only pairwise overlap data.
+This is precisely why \(Q\) is the right object to study next: it compresses
+the incidence structure of the thalion into a symmetric geometric form.
 
 \subsection{Distance-based interpretation}
 
@@ -67,8 +76,30 @@ The overlap matrix \(Q\) will therefore be describable by four corresponding
 overlap values. Equivalently, \(Q\) can be expanded in the distance-matrix
 basis
 \[
-Q=\alpha_0D_0+\alpha_1D_1+\alpha_2D_2+\alpha_3D_3.
+Q=\alpha_0D_0+\alpha_1D_1+\alpha_2D_2+\alpha_3D_3,
 \]
+where \(D_i\) is the matrix indicating vertex pairs at distance \(i\).
+
+This already suggests that the quadratic geometry of the sectors is controlled
+by the distance-regular structure of the core. The next section makes that
+control explicit by identifying \(Q\) with a cubic polynomial in the adjacency
+matrix \(\coreadj\).
+
+\subsection{Symmetry and regularity}
+
+Because \(Q\) is a Gram matrix, it is automatically symmetric:
+\[
+Q^{\mathsf T}=Q.
+\]
+Moreover, the regularity of the sector system implies that its diagonal entries
+are constant, and the symmetry of the core graph strongly constrains the
+off-diagonal entries. The overlap geometry is therefore far from arbitrary.
+
+This is the first clear indication that \(Q\) should lie in the adjacency
+algebra of the core graph. The main theorem of the next section confirms
+exactly that: the Thalean quadratic is not merely compatible with the
+adjacency algebra of \(\Gfifteen\), but is given by a specific cubic polynomial
+in \(\coreadj\).
 
 \subsection{Framing identity}
 
@@ -76,7 +107,24 @@ The central object of the paper may now be framed in its simplest form:
 \[
 \boxed{Q := MM^{\mathsf T}.}
 \]
+This identity should be read as the definition of the Thalean quadratic. It
+says that the paper's main quadratic invariant is the Gram matrix of the sector
+system.
+
 The next section upgrades this definition to a structural theorem:
 \[
 \boxed{Q = MM^{\mathsf T} = \coreadj^3 + 2\coreadj^2 + 2I.}
 \]
+
+\subsection{Summary}
+
+The purpose of the present section has been to identify the correct quadratic
+object attached to the Thalean construction. Starting from the sector--edge
+incidence matrix \(M\), we formed the Gram matrix
+\[
+Q:=MM^{\mathsf T},
+\]
+interpreted its entries as sector overlaps, and explained why it is the natural
+metric compression of the thalion. The next section proves that this quadratic
+object is governed exactly by a cubic polynomial in the adjacency operator of
+\(\Gfifteen\cong \LP\).

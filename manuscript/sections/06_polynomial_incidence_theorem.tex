@@ -35,7 +35,7 @@ Applying
 \[
 p(x)=x^3+2x^2+2
 \]
-gives eigenvalues
+to these eigenvalues gives
 \[
 p(-2)=2,\qquad p(-1)=3,\qquad p(2)=18,\qquad p(4)=98.
 \]
@@ -54,7 +54,7 @@ the distance-matrix basis. One obtains
 \[
 Q=14D_0+9D_1+5D_2+4D_3.
 \]
-So the overlap values are:
+So the overlap values are
 \[
 Q_{uv}=
 \begin{cases}
@@ -65,12 +65,62 @@ Q_{uv}=
 \end{cases}
 \]
 
+This is a strong rigidity statement. Sector overlap depends only on graph
+distance in the core. The thalion therefore induces not merely a family of
+subsets, but a distance-controlled quadratic geometry.
+
+\subsection{Spectral meaning}
+
+The theorem may also be read spectrally. The operator \(Q\) is not an arbitrary
+positive semidefinite matrix attached to a convenient incidence system. It is a
+specific polynomial image of the adjacency operator of \(\LP\). This places the
+Thalean quadratic directly inside the adjacency algebra of the core graph.
+
+That interpretation is useful for two reasons. First, it explains why the
+overlap matrix inherits such strong regularity. Second, it makes clear that the
+sector geometry is not an external decoration layered onto \(\Gfifteen\), but a
+canonical algebraic expression of the core transport structure.
+
 \subsection{Conceptual meaning}
 
 The theorem explains why the construction feels more rigid than its local
 definition first suggests. The incidence geometry is not wandering freely in a
-large matrix space. It is trapped inside the adjacency algebra of a classical
-distance-regular graph, and in fact inside a single cubic polynomial orbit
-there.
+large matrix space. It is constrained by the adjacency algebra of a classical
+distance-regular graph, and in fact by a single cubic polynomial orbit there.
 
-In this sense, the cubic law generates the quadratic shadow.
+This is the point at which the paper's main slogan becomes mathematically
+precise: the cubic law generates the quadratic shadow.
+
+Indeed,
+\[
+\boxed{
+Q = MM^{\mathsf T} = \coreadj^3 + 2\coreadj^2 + 2I
+}
+\]
+says exactly that the sector-overlap geometry is a quadratic object induced by
+a cubic generator.
+
+\subsection{What the theorem does not capture}
+
+The polynomial incidence identity is powerful, but it is not exhaustive. It is a
+statement about the quadratic geometry of the transport sectors, not about the
+cocycle itself. The operator \(MM^{\mathsf T}\) depends only on the overlap
+pattern of sector supports and is therefore insensitive to the \(\ZZtwo\)-valued
+holonomy carried by the signed lift.
+
+This limitation matters for the architecture of the paper. The theorem captures
+the metric-algebraic layer of the Thalean construction, while leaving the
+cocycle as a separate, genuinely nonlocal invariant.
+
+\subsection{Summary}
+
+The main outcome of this section is the identification
+\[
+\boxed{Q=MM^{\mathsf T}=\coreadj^3+2\coreadj^2+2I.}
+\]
+This is the central theorem of the paper. It shows that the Thalean quadratic is
+not merely the Gram matrix of a useful incidence system, but a canonical
+polynomial image of the adjacency operator of the Petersen line-graph core. The
+next section turns this algebraic result into Euclidean geometry by centering
+and normalizing the sector vectors, thereby obtaining the rigid three-angle
+spherical configuration.

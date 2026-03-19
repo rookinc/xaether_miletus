@@ -25,6 +25,11 @@ crossed. Equivalently, the lift is encoded by a sign function
 where \(+1\) denotes parallel lift behavior and \(-1\) denotes crossed lift
 behavior.
 
+This lift is not an auxiliary overlay placed on the core graph after the fact.
+It is induced by the transport construction itself. The intermediate quotient
+therefore carries genuinely additional information not visible on the base graph
+alone.
+
 \subsection{The Thalean cocycle}
 
 Passing from signs \(\{\pm1\}\) to \(\ZZtwo=\{0,1\}\), define
@@ -46,6 +51,10 @@ induced by the signed lift
 \Gthirty\to\Gfifteen.
 \]
 \end{definition}
+
+Thus the cocycle records whether transport across a given base edge preserves
+the sheet or exchanges it. It is therefore the natural \(\ZZtwo\)-valued
+transport invariant associated with the lift.
 
 \subsection{Loop holonomy}
 
@@ -69,11 +78,25 @@ For any cycle \(C\subseteq \Gfifteen\), the parity sum
 records the sheet holonomy of the lifted cycle in \(\Gthirty\).
 \end{theorem}
 
+This is the key conceptual difference between the cocycle and the sector
+geometry. The matrix \(M\) and the quadratic form \(Q=MM^{\mathsf T}\) measure
+pairwise overlap of sectors. The cocycle, by contrast, is detected only when
+one follows transport around loops. It is therefore a loop-level obstruction
+rather than a neighborhood-level metric observable.
+
 \subsection{Cohomological formulation}
 
 A sign assignment on edges is a \(1\)-cochain, and switching at vertices
-changes that assignment by a coboundary. Thus the lift determines a cohomology
-class
+changes that assignment by a coboundary. Thus only the switching class of the
+cocycle is intrinsic.
+
+\begin{definition}[Switching equivalence]
+Two edge signings on \(\Gfifteen\) are \emph{switching-equivalent} if one is
+obtained from the other by switching at a collection of vertices.
+\end{definition}
+
+Equivalently, the associated \(\ZZtwo\)-valued functions differ by a
+coboundary. The lift therefore determines a cohomology class
 \[
 [\eps]\in H^1(\Gfifteen,\ZZtwo).
 \]
@@ -86,7 +109,8 @@ The Thalean cocycle defines a nontrivial cohomology class
 \end{theorem}
 
 In the present implementation, the switching class admits a representative of
-minimal support size \(6\).
+minimal support size \(6\). This indicates that the cocycle is sparse in a
+suitable gauge, but not removable.
 
 \subsection{Failure of local determination}
 
@@ -101,9 +125,18 @@ The Thalean cocycle cannot be recovered from any finite-radius,
 automorphism-invariant local rule on edges of \(\Gfifteen\).
 \end{theorem}
 
+This theorem is important for the architecture of the paper. It shows that the
+cocycle is not another expression of the quadratic sector geometry. It belongs
+to a genuinely different layer of structure.
+
 \subsection{Separation of roles}
 
-The sector system yields the incidence matrix \(M\), the Thalean quadratic
+The two invariant layers carried by the Thalean construction can now be stated
+cleanly.
+
+\begin{itemize}
+\item The \emph{sector system} yields the incidence matrix \(M\), the Thalean
+quadratic
 \[
 Q=MM^{\mathsf T},
 \]
@@ -111,7 +144,8 @@ the polynomial identity
 \[
 Q=\coreadj^3+2\coreadj^2+2I,
 \]
-and the induced spherical geometry. The signed lift yields the cocycle
+and the induced spherical geometry.
+\item The \emph{signed lift} yields the cocycle
 \[
 \eps:E(\Gfifteen)\to\ZZtwo,
 \]
@@ -119,7 +153,21 @@ the holonomy parity of loops, and the nontrivial cohomology class
 \[
 [\eps]\in H^1(\Gfifteen,\ZZtwo).
 \]
+\end{itemize}
 
 These are not redundant descriptions of the same invariant. The metric geometry
 of the construction is quadratic and spherical; the topological memory of the
 construction is cocyclic and holonomic.
+
+\subsection{Summary}
+
+The main outcome of this section is that the intermediate quotient
+\[
+\Gthirty\to\Gfifteen
+\]
+is a signed \(2\)-lift classified by a nontrivial \(\ZZtwo\)-cocycle. This
+cocycle is detected by loop holonomy, not by quadratic overlap observables, and
+cannot be reconstructed from local edge data on the core. The next section
+draws the full picture together and explains the conceptual meaning of having
+both a cubic spherical metric structure and a separate cocyclic transport
+memory.

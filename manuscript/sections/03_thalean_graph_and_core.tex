@@ -43,7 +43,9 @@ The graph $\Gsixty$ is isomorphic to the arc-transitive tetravalent graph
 \[
 \mathrm{AT4val}[60,6],
 \]
-corresponding to \texttt{Graph52002} in the House of Graphs.
+as identified by Poto\v{c}nik \cite{potocnik_graphsym_at4val606}, and
+corresponds to \texttt{Graph52002} in the House of Graphs
+\cite{houseofgraphs_graph52002}.
 \end{theorem}
 
 \begin{proof}
@@ -52,6 +54,11 @@ vertices with the invariant package above. Comparison with the arc-transitive
 census and canonical encodings identifies it as $\mathrm{AT4val}[60,6]$.
 \end{proof}
 
+The point of this identification is not that the graph is newly discovered, but
+that the Thalean construction recovers a known census graph together with
+additional quotient, incidence, and cocycle structure not visible in the census
+label alone.
+
 \subsection{The quotient tower}
 
 The chamber graph admits two natural quotient steps:
@@ -59,12 +66,18 @@ The chamber graph admits two natural quotient steps:
 \Gsixty \longrightarrow \Gthirty \longrightarrow \Gfifteen.
 \]
 The first quotient arises from the double-cover structure in the chamber graph;
-the second is the deeper core quotient relevant to the incidence and cocycle
+the second is the deeper quotient relevant to the incidence and cocycle
 structure. In the present paper, the crucial endpoint is $\Gfifteen$.
 
-\subsection{The Petersen line-graph core}
+The quotient tower is best understood as an internal compression of the
+transport system. One begins with local chamber dynamics on $\Gsixty$, passes
+through the intermediate $30$-vertex layer, and reaches a $15$-vertex graph on
+which the algebraic and geometric structure of the construction becomes fully
+visible.
 
-\begin{theorem}[Petersen line-graph core]
+\subsection{The Petersen core}
+
+\begin{theorem}[Petersen core]
 The graph $\Gfifteen$ obtained as the deepest quotient of the Thalean
 construction is isomorphic to the line graph of the Petersen graph:
 \[
@@ -84,9 +97,9 @@ incidence of those edges at a common endpoint.
 \subsection{Why the core matters}
 
 The appearance of $\LP$ is the structural hinge of the paper. The $60$-vertex
-graph is the transport object, but the $15$-vertex graph is the algebraic core.
-It is on $\Gfifteen$ that the incidence matrix $M$ is defined, the Thalean
-quadratic
+graph is the transport object, but the $15$-vertex quotient is the algebraic
+core. It is on $\Gfifteen$ that the incidence matrix $M$ is defined, the
+Thalean quadratic
 \[
 Q := MM^{\mathsf T}
 \]
@@ -95,3 +108,23 @@ is formed, and the cubic identity
 Q = \coreadj^3 + 2\coreadj^2 + 2I
 \]
 is proved.
+
+The passage to $\Gfifteen$ is therefore not a loss of structure in any naive
+sense. Rather, it is the level at which the transport system becomes
+algebraically legible.
+
+\subsection{Summary}
+
+The outcome of the present section may be summarized as
+\[
+\text{Thalean construction}
+\longrightarrow
+\Gsixty
+\longrightarrow
+\Gthirty
+\longrightarrow
+\Gfifteen\cong \LP.
+\]
+The graph $\Gsixty$ is the full chamber transport graph. The graph
+$\Gfifteen$ is its canonical compressed core. The next section introduces the
+thalion and the sector--edge incidence matrix on this core.

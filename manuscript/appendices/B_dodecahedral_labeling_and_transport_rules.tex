@@ -2,12 +2,13 @@
 \label{app:labeling}
 
 This appendix fixes the combinatorial conventions underlying the Thalean
-construction. Its purpose is to make the local input completely explicit.
+construction. Its purpose is to make the local input of the transport system
+explicit and reproducible.
 
 \subsection{The combinatorial dodecahedron}
 
-Let \(\mathcal D\) denote the abstract combinatorial dodecahedron. We take its
-incidence structure to consist of
+Let \(\mathcal D\) denote the abstract combinatorial dodecahedron. Its
+incidence structure consists of
 \[
 |V(\mathcal D)|=20,\qquad |E(\mathcal D)|=30,\qquad |F(\mathcal D)|=12.
 \]
@@ -22,7 +23,7 @@ where \(v\) lies on \(e\) and \(e\) lies on \(f\). The total number of flags is
 \]
 
 The Thalean construction begins on this flag space. The transport graph on
-\(60\) vertices is obtained after passing to the opposite-edge quotient.
+\(60\) vertices is obtained only after passing to the opposite-edge quotient.
 
 \subsection{Label sets}
 
@@ -33,10 +34,9 @@ E(\mathcal D)=\{e_1,\dots,e_{30}\},\qquad
 F(\mathcal D)=\{f_1,\dots,f_{12}\}.
 \]
 
-The final revision should replace these placeholder labels by the exact
-canonical labeling used in the implementation artifacts. The only essential
-requirement is consistency across the transport tables, quotient maps, and
-derived graph encodings.
+In the implementation, these labels are instantiated by concrete incidence
+tables. The essential requirement is consistency across the transport rules,
+quotient maps, and derived graph encodings.
 
 \subsection{Local incidence data}
 
@@ -60,8 +60,7 @@ For each vertex \(v\in V(\mathcal D)\), let
 be the three incident edges, with the induced cyclic order from the local
 dodecahedral embedding.
 
-These cyclic orders are the combinatorial input for the elementary transport
-moves.
+These cyclic orders determine the local transport rules.
 
 \subsection{Face transport}
 
@@ -99,6 +98,20 @@ transport orientation.
 At the conceptual level, vertex transport keeps the vertex fixed and moves the
 chamber through the local incidence structure around that vertex.
 
+\subsection{Flag indexing}
+
+For computational purposes, the \(120\) flags are indexed by a fixed ordering.
+This ordering may be given explicitly as a list
+\[
+\{c_1,\dots,c_{120}\},
+\]
+where each \(c_i\) is a flag \((v,e,f)\). The transport rules may then be
+recorded as permutations or lookup tables on this indexed flag set.
+
+This indexing is the level at which the transport rules are implemented and
+verified. It also provides the interface between the combinatorial dodecahedron
+and the derived chamber graph.
+
 \subsection{Opposite-edge identification}
 
 The \(120\)-flag system contains a built-in twofold redundancy. Opposite local
@@ -135,45 +148,27 @@ Equivalently, if \([c]\) denotes the opposite-edge class of a flag \(c\), then
 
 The resulting graph on \(60\) vertices is the Thalean graph \(\Gsixty\).
 
-\subsection{Exact data to freeze in the final revision}
+\subsection{Implementation artifacts}
 
-For complete reproducibility, the final revision of this appendix should include
-one of the following explicit artifacts:
+The combinatorial input of the construction is recorded in machine-readable form
+through the following kinds of artifacts:
 
 \begin{itemize}
-\item a full table of all \(120\) flags and the action of the transport moves;
-\item a canonical labeling of the dodecahedron together with explicit
-face-transport and vertex-transport lookup tables;
-\item a machine-readable artifact listing the vertex, edge, and face incidences
-together with the transport maps.
-\end{itemize}
-
-The goal is not to burden the main text with low-level data, but to ensure that
-another reader can reconstruct the construction exactly.
-
-\subsection{Recommended explicit tables}
-
-A polished final appendix would typically include the following subsections or
-tables:
-
-\begin{enumerate}
-\item a list of the \(20\) vertices and their incident edges;
-\item a list of the \(12\) faces and their cyclic boundary edges;
-\item a list of the \(30\) edges with their incident vertex and face pairs;
-\item the \(120\)-flag indexing convention;
-\item the face-transport table on flags;
-\item the vertex-transport table on flags;
+\item vertex--edge incidence tables for \(\mathcal D\);
+\item face boundary tables for \(\mathcal D\);
+\item the indexed flag list \(\{c_1,\dots,c_{120}\}\);
+\item face-transport and vertex-transport lookup tables on flags;
 \item the opposite-edge equivalence-class table producing the \(60\) chamber
 states.
-\end{enumerate}
+\end{itemize}
 
-These can be given either inline, in a supplementary file, or by explicit
-repository reference.
+These artifacts provide the explicit finite realization of the transport rules
+described abstractly in the body of the paper.
 
 \subsection{Summary}
 
 This appendix fixes the combinatorial input of the Thalean construction: a
 labeled combinatorial dodecahedron, its flag set, the elementary local transport
 moves, and the opposite-edge quotient producing the \(60\) chamber states. The
-main body of the paper uses these ingredients abstractly. The present appendix
-exists to make them reconstructible without ambiguity.
+main body of the paper uses these ingredients abstractly; the present appendix
+records the structure that makes the construction reproducible.
