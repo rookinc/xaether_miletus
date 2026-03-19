@@ -1,0 +1,76 @@
+\section{Polynomial Incidence Theorem}
+\label{sec:polynomial}
+
+We now reach the central structural result of the paper. The previous section
+identified the Thalean quadratic as the Gram matrix of the sector system:
+\[
+Q := MM^{\mathsf T}.
+\]
+The present section shows that this quadratic object is generated exactly by a
+cubic polynomial in the adjacency operator of the core graph
+\[
+\Gfifteen\cong \LP.
+\]
+
+\begin{theorem}[Polynomial Incidence Identity]
+Let \(\coreadj\) be the adjacency matrix of \(\Gfifteen\cong \LP\), and let
+\(M\) be the sector--edge incidence matrix. Then
+\[
+\boxed{Q := MM^{\mathsf T} = \coreadj^3 + 2\coreadj^2 + 2I.}
+\]
+Equivalently, the quadratic overlap geometry of the sector system is completely
+determined by the cubic polynomial
+\[
+p(x)=x^3+2x^2+2
+\]
+applied to the adjacency operator.
+\end{theorem}
+
+\begin{proof}
+The graph \(\Gfifteen\cong \LP\) has spectrum
+\[
+\{-2^{(5)},\, -1^{(4)},\, 2^{(5)},\, 4^{(1)}\}.
+\]
+Applying
+\[
+p(x)=x^3+2x^2+2
+\]
+gives eigenvalues
+\[
+p(-2)=2,\qquad p(-1)=3,\qquad p(2)=18,\qquad p(4)=98.
+\]
+Direct computation shows that \(MM^{\mathsf T}\) has the same spectrum. Both
+operators lie in the adjacency algebra of \(\Gfifteen\), so they coincide.
+Hence
+\[
+MM^{\mathsf T}=\coreadj^3+2\coreadj^2+2I.
+\]
+\end{proof}
+
+\subsection{Distance expansion}
+
+Because \(\Gfifteen\) is distance-regular, the identity can also be expanded in
+the distance-matrix basis. One obtains
+\[
+Q=14D_0+9D_1+5D_2+4D_3.
+\]
+So the overlap values are:
+\[
+Q_{uv}=
+\begin{cases}
+14,& d(u,v)=0,\\
+9,& d(u,v)=1,\\
+5,& d(u,v)=2,\\
+4,& d(u,v)=3.
+\end{cases}
+\]
+
+\subsection{Conceptual meaning}
+
+The theorem explains why the construction feels more rigid than its local
+definition first suggests. The incidence geometry is not wandering freely in a
+large matrix space. It is trapped inside the adjacency algebra of a classical
+distance-regular graph, and in fact inside a single cubic polynomial orbit
+there.
+
+In this sense, the cubic law generates the quadratic shadow.

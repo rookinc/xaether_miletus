@@ -1,0 +1,82 @@
+\section{The Thalean Quadratic}
+\label{sec:quadratic}
+
+With the sector--edge incidence matrix \(M\) now in place, the next object is
+forced upon us. The rows of \(M\) are vectors in \(\mathbb{R}^{30}\), one for
+each sector of the core graph \(\Gfifteen\). The natural quadratic object
+attached to such a family of vectors is its Gram matrix.
+
+\begin{definition}[Thalean quadratic]
+Let \(M\) be the sector--edge incidence matrix of the Thalean construction on
+the core graph \(\Gfifteen\). The \emph{Thalean quadratic} is the matrix
+\[
+Q := MM^{\mathsf T}.
+\]
+\end{definition}
+
+Since \(M\) is a \(15\times 30\) matrix, the Thalean quadratic \(Q\) is a
+\(15\times 15\) symmetric matrix indexed by the vertices of \(\Gfifteen\). Its
+\((u,v)\)-entry is
+\[
+Q_{uv}=(MM^{\mathsf T})_{uv}=\sum_{e\in E(\Gfifteen)} M_{u,e}M_{v,e}.
+\]
+
+\begin{proposition}
+For vertices \(u,v\in V(\Gfifteen)\),
+\[
+Q_{uv}=|S(u)\cap S(v)|.
+\]
+\end{proposition}
+
+\begin{proof}
+By definition,
+\[
+Q_{uv}=\sum_{e} M_{u,e}M_{v,e}.
+\]
+For a given edge \(e\), the product \(M_{u,e}M_{v,e}\) is equal to \(1\) if and
+only if \(e\in S(u)\cap S(v)\), and is \(0\) otherwise.
+\end{proof}
+
+Thus \(Q\) is the sector-overlap matrix of the thalion.
+
+\subsection{Why this is the right quadratic object}
+
+The matrix \(Q=MM^{\mathsf T}\) is the canonical quadratic form associated with
+the sector system. As a Gram matrix, it records the inner products of the
+sector vectors. As an overlap matrix, it records the intersection sizes of
+sectors. As a quadratic shadow, it expresses the incidence law of the thalion
+in symmetric metric form.
+
+In particular, the diagonal entries record sector size:
+\[
+Q_{uu}=|S(u)|=14.
+\]
+The off-diagonal entries record pairwise overlap:
+\[
+Q_{uv}=|S(u)\cap S(v)|,\qquad u\neq v.
+\]
+
+\subsection{Distance-based interpretation}
+
+Since \(\Gfifteen\cong \LP\) has diameter \(3\), any two vertices \(u,v\) lie at
+one of four possible graph distances:
+\[
+d(u,v)\in\{0,1,2,3\}.
+\]
+The overlap matrix \(Q\) will therefore be describable by four corresponding
+overlap values. Equivalently, \(Q\) can be expanded in the distance-matrix
+basis
+\[
+Q=\alpha_0D_0+\alpha_1D_1+\alpha_2D_2+\alpha_3D_3.
+\]
+
+\subsection{Framing identity}
+
+The central object of the paper may now be framed in its simplest form:
+\[
+\boxed{Q := MM^{\mathsf T}.}
+\]
+The next section upgrades this definition to a structural theorem:
+\[
+\boxed{Q = MM^{\mathsf T} = \coreadj^3 + 2\coreadj^2 + 2I.}
+\]

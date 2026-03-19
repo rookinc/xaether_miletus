@@ -1,0 +1,125 @@
+\section{Cocycle and Signed Lift}
+\label{sec:cocycle}
+
+The spherical realization captures the metric geometry of the sector system, but
+it does not exhaust the transport content of the construction. A second
+invariant survives beyond the quadratic shadow. This invariant appears at the
+intermediate quotient
+\[
+\Gthirty\longrightarrow \Gfifteen,
+\]
+which carries the structure of a signed \(2\)-lift.
+
+\subsection{The signed lift}
+
+The map
+\[
+\Gthirty\longrightarrow \Gfifteen
+\]
+is a double cover in which each vertex of \(\Gfifteen\) has a fiber of size
+\(2\). Each edge of the base graph lifts in one of two ways: parallel or
+crossed. Equivalently, the lift is encoded by a sign function
+\[
+\sig:E(\Gfifteen)\to\{\pm1\},
+\]
+where \(+1\) denotes parallel lift behavior and \(-1\) denotes crossed lift
+behavior.
+
+\subsection{The Thalean cocycle}
+
+Passing from signs \(\{\pm1\}\) to \(\ZZtwo=\{0,1\}\), define
+\[
+\eps(e)=
+\begin{cases}
+0,& \sig(e)=+1,\\
+1,& \sig(e)=-1.
+\end{cases}
+\]
+
+\begin{definition}[Thalean cocycle]
+The \emph{Thalean cocycle} is the edge function
+\[
+\eps:E(\Gfifteen)\to\ZZtwo
+\]
+induced by the signed lift
+\[
+\Gthirty\to\Gfifteen.
+\]
+\end{definition}
+
+\subsection{Loop holonomy}
+
+If
+\[
+C\subseteq \Gfifteen
+\]
+is a cycle, define its holonomy parity by
+\[
+\omega(C):=\sum_{e\in C}\eps(e)\pmod 2.
+\]
+Then \(\omega(C)=0\) exactly when the lifted walk in \(\Gthirty\) returns to
+its original sheet, while \(\omega(C)=1\) when the lifted walk closes on the
+opposite sheet.
+
+\begin{theorem}[Holonomy interpretation]
+For any cycle \(C\subseteq \Gfifteen\), the parity sum
+\[
+\omega(C)=\sum_{e\in C}\eps(e)\pmod 2
+\]
+records the sheet holonomy of the lifted cycle in \(\Gthirty\).
+\end{theorem}
+
+\subsection{Cohomological formulation}
+
+A sign assignment on edges is a \(1\)-cochain, and switching at vertices
+changes that assignment by a coboundary. Thus the lift determines a cohomology
+class
+\[
+[\eps]\in H^1(\Gfifteen,\ZZtwo).
+\]
+
+\begin{theorem}[Cocycle nontriviality]
+The Thalean cocycle defines a nontrivial cohomology class
+\[
+[\eps]\neq 0\in H^1(\Gfifteen,\ZZtwo).
+\]
+\end{theorem}
+
+In the present implementation, the switching class admits a representative of
+minimal support size \(6\).
+
+\subsection{Failure of local determination}
+
+Because \(\Gfifteen\cong \LP\) is edge-transitive, all edges have isomorphic
+finite-radius neighborhoods. Therefore any automorphism-invariant rule based
+only on local neighborhoods must assign the same value to every edge. But the
+cocycle takes both values \(0\) and \(1\). Hence it cannot be determined by any
+local edge rule.
+
+\begin{theorem}[Failure of local determination]
+The Thalean cocycle cannot be recovered from any finite-radius,
+automorphism-invariant local rule on edges of \(\Gfifteen\).
+\end{theorem}
+
+\subsection{Separation of roles}
+
+The sector system yields the incidence matrix \(M\), the Thalean quadratic
+\[
+Q=MM^{\mathsf T},
+\]
+the polynomial identity
+\[
+Q=\coreadj^3+2\coreadj^2+2I,
+\]
+and the induced spherical geometry. The signed lift yields the cocycle
+\[
+\eps:E(\Gfifteen)\to\ZZtwo,
+\]
+the holonomy parity of loops, and the nontrivial cohomology class
+\[
+[\eps]\in H^1(\Gfifteen,\ZZtwo).
+\]
+
+These are not redundant descriptions of the same invariant. The metric geometry
+of the construction is quadratic and spherical; the topological memory of the
+construction is cocyclic and holonomic.

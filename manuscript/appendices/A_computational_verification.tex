@@ -1,0 +1,282 @@
+\section{Computational Verification}
+\label{app:computational}
+
+This appendix records the finite computations supporting the main structural
+claims of the paper. Its purpose is reproducibility rather than conceptual
+development.
+
+The computational pipeline supports the following claims:
+
+\begin{enumerate}
+\item the Thalean construction produces a connected \(60\)-vertex tetravalent
+graph \(\Gsixty\);
+\item \(\Gsixty\) has
+\[
+|V|=60,\qquad |E|=120,\qquad \deg(v)=4,\qquad \mathrm{diam}(\Gsixty)=6,
+\]
+distance shells
+\[
+(1,4,8,16,24,6,1),
+\]
+and automorphism group order
+\[
+|\mathrm{Aut}(\Gsixty)|=480;
+\]
+\item \(\Gsixty\) is isomorphic to the census graph
+\[
+\mathrm{AT4val}[60,6],
+\]
+corresponding to \texttt{Graph52002} in the House of Graphs;
+\item the quotient tower
+\[
+\Gsixty\longrightarrow\Gthirty\longrightarrow\Gfifteen
+\]
+is correctly constructed;
+\item the deepest quotient satisfies
+\[
+\Gfifteen\cong \LP;
+\]
+\item the sector--edge incidence matrix \(M\) is correctly formed;
+\item the Thalean quadratic
+\[
+Q:=MM^{\mathsf T}
+\]
+satisfies
+\[
+Q=\coreadj^3+2\coreadj^2+2I;
+\]
+\item after centering and normalization, the sector vectors realize the stated
+three-angle spherical configuration;
+\item the lift
+\[
+\Gthirty\to\Gfifteen
+\]
+defines a nontrivial \(\ZZtwo\)-cocycle.
+\end{enumerate}
+
+\subsection{Graph generation}
+
+The first computational step is the generation of the chamber transport graph
+from the local dodecahedral transport rules. Starting from the flag or chamber
+state space of the combinatorial dodecahedron, the code applies the elementary
+transport moves described in the main text and then passes to the opposite-edge
+quotient. The result is a graph \(\Gsixty\) whose vertices are the \(60\)
+chamber states and whose edges record single-step admissible transport.
+
+The following basic graph invariants are computed directly from the resulting
+adjacency structure:
+
+\begin{itemize}
+\item number of vertices;
+\item number of edges;
+\item degree sequence;
+\item connectedness;
+\item distance distribution from a fixed root;
+\item graph diameter;
+\item triangle count;
+\item automorphism group order.
+\end{itemize}
+
+These checks confirm that the generated graph is connected, tetravalent, has
+\(60\) vertices and \(120\) edges, diameter \(6\), shell vector
+\((1,4,8,16,24,6,1)\), and \(40\) triangles.
+
+\subsection{External identification}
+
+To anchor the transport graph externally, the computed graph is compared against
+known graph encodings and census data. This includes canonical labeling and
+comparison with graph databases.
+
+The following identification is verified:
+\[
+\Gsixty\cong \mathrm{AT4val}[60,6],
+\]
+with corresponding House of Graphs entry \texttt{Graph52002}.
+
+This step is used only for external identification. The mathematical content of
+the paper does not depend on the graph being unknown; on the contrary, the value
+of the identification is that it places the Thalean graph inside a recognized
+arc-transitive census while preserving the extra structure induced by the
+transport construction.
+
+\subsection{Quotient verification}
+
+The quotient tower
+\[
+\Gsixty\longrightarrow\Gthirty\longrightarrow\Gfifteen
+\]
+is verified by constructing the relevant equivalence relations and confirming
+that the induced quotient graphs have the expected sizes and adjacency
+relations.
+
+For each quotient step, the following are checked:
+
+\begin{enumerate}
+\item the equivalence classes have the expected cardinalities;
+\item the quotient adjacency relation is well defined;
+\item the resulting quotient graph has the expected number of vertices and edges;
+\item the quotient graph is independent of representative choices.
+\end{enumerate}
+
+The deepest quotient is then compared against a canonical model of
+\(\LP\) using explicit graph-isomorphism testing.
+
+\subsection{Verification of the Petersen line-graph core}
+
+The graph \(\Gfifteen\) is verified to satisfy:
+\[
+|V(\Gfifteen)|=15,\qquad |E(\Gfifteen)|=30,\qquad \deg(v)=4,
+\]
+and an explicit isomorphism
+\[
+\Gfifteen\cong \LP
+\]
+is computed.
+
+Depending on the implementation, this is checked in one of two equivalent ways:
+
+\begin{itemize}
+\item by direct graph-isomorphism testing against a generated copy of \(\LP\);
+\item by matching a canonical graph encoding against a canonical encoding of the
+Petersen line graph.
+\end{itemize}
+
+This verification fixes the core graph used throughout the remainder of the
+paper.
+
+\subsection{Construction of the sector matrix}
+
+Once \(\Gfifteen\) is fixed, the sector system induced by the Thalean
+construction is enumerated. For each vertex \(v\in V(\Gfifteen)\), the
+corresponding sector \(S(v)\subseteq E(\Gfifteen)\) is explicitly listed. These
+sector sets are then assembled into the sector--edge incidence matrix
+\[
+M\in\{0,1\}^{15\times 30}.
+\]
+
+The following are checked:
+
+\begin{itemize}
+\item each row of \(M\) agrees with the corresponding sector set;
+\item each row has the expected weight;
+\item each column has the expected incidence count;
+\item the matrix is compatible with the symmetries induced by the core graph.
+\end{itemize}
+
+These checks ensure that the matrix \(M\) is the correct algebraic encoding of
+the sector system.
+
+\subsection{Verification of the Thalean quadratic}
+
+From the incidence matrix \(M\), the Thalean quadratic is formed:
+\[
+Q:=MM^{\mathsf T}.
+\]
+The matrix \(Q\) is then computed independently and compared against the cubic
+polynomial in the adjacency matrix
+\[
+\coreadj^3+2\coreadj^2+2I,
+\]
+where \(\coreadj\) is the adjacency matrix of \(\Gfifteen\).
+
+The verification consists of the following steps:
+
+\begin{enumerate}
+\item compute the adjacency matrix \(\coreadj\) of \(\Gfifteen\);
+\item compute the matrix polynomial \(\coreadj^3+2\coreadj^2+2I\);
+\item compute \(MM^{\mathsf T}\);
+\item check exact equality of the two matrices.
+\end{enumerate}
+
+A second consistency check expands \(Q\) in the distance-matrix basis:
+\[
+Q=14D_0+9D_1+5D_2+4D_3,
+\]
+confirming that sector overlap depends only on graph distance in the core.
+
+\subsection{Spectral checks}
+
+As an additional verification, the spectrum of \(\Gfifteen\cong \LP\) is
+computed and compared with the expected spectrum:
+\[
+\{-2^{(5)},\, -1^{(4)},\, 2^{(5)},\, 4^{(1)}\}.
+\]
+
+Applying the polynomial
+\[
+p(x)=x^3+2x^2+2
+\]
+to these eigenvalues yields the expected eigenvalues of \(Q\):
+\[
+\{2^{(5)},\, 3^{(4)},\, 18^{(5)},\, 98^{(1)}\}.
+\]
+
+The spectrum of the explicitly computed matrix \(MM^{\mathsf T}\) is then
+checked against this multiset. This gives an independent spectral confirmation
+of the polynomial incidence identity.
+
+\subsection{Centering and spherical verification}
+
+The spherical realization is verified from the rows of \(M\) as follows:
+
+\begin{enumerate}
+\item compute the mean row vector
+\[
+\mu=\frac1{15}\sum_{v}m_v;
+\]
+\item form the centered vectors
+\[
+\widetilde m_v=m_v-\mu;
+\]
+\item verify that the centered vectors lie in the hyperplane orthogonal to the
+all-ones direction;
+\item normalize each nonzero centered vector to unit length;
+\item compute all pairwise inner products among the normalized vectors.
+\end{enumerate}
+
+The resulting inner products are checked to take exactly three values:
+\[
+\frac{37}{112},\qquad -\frac{23}{112},\qquad -\frac{38}{112},
+\]
+with the value depending only on graph distance in \(\Gfifteen\).
+
+\subsection{Signed lift and cocycle verification}
+
+The intermediate quotient
+\[
+\Gthirty\to\Gfifteen
+\]
+is verified to be a signed \(2\)-lift by examining how each edge of the base
+graph lifts to the double cover. Each edge is classified as either parallel or
+crossed, and this yields the sign function
+\[
+\sig:E(\Gfifteen)\to\{\pm1\}
+\]
+or equivalently the \(\ZZtwo\)-valued cocycle
+\[
+\eps:E(\Gfifteen)\to\ZZtwo.
+\]
+
+The following checks are then performed:
+
+\begin{itemize}
+\item the lift behavior is consistent across each base edge;
+\item cycle holonomy agrees with the parity sum of cocycle values;
+\item switching at vertices changes the cocycle by a coboundary;
+\item the switching class contains no trivial representative;
+\item a sparse or minimal-support representative is found in tree gauge.
+\end{itemize}
+
+These calculations establish that the cocycle is nontrivial and that it is
+detected by loop holonomy rather than by local overlap geometry.
+
+\subsection{Summary}
+
+The computations recorded in this appendix verify every finite structural claim
+used in the paper: the graph generation, the census identification, the quotient
+tower, the Petersen line-graph core, the sector matrix \(M\), the Thalean
+quadratic
+\[
+Q=MM^{\mathsf T}=\coreadj^3+2\coreadj^2+2I,
+\]
+the spherical realization, and the nontrivial cocycle in the signed lift.

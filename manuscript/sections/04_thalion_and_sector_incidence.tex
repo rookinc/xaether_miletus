@@ -1,0 +1,92 @@
+\section{Thalion and Sector Incidence}
+\label{sec:thalion-sector}
+
+We now introduce the connective incidence structure carried by the core graph
+and the finite incidence data derived from it. This is the point at which the
+transport construction becomes a concrete algebraic object.
+
+\subsection{The thalion}
+
+The $15$-vertex core
+\[
+\Gfifteen\cong \LP
+\]
+is not used here as a bare graph in isolation. It is equipped with the
+connective law inherited from the Thalean construction: a structured family of
+local relations determining which incidences are admitted, how sectors are
+organized, and how transport data is assembled into the global core.
+
+\begin{definition}[Thalion]
+The \emph{thalion} of a Thalean construction is its distinguished connective
+incidence law: the organized system of admissible local relations through which
+the construction coheres and through which its transport structure descends to
+the core graph.
+\end{definition}
+
+\subsection{Sectors on the core}
+
+Each vertex of $\Gfifteen$ determines a distinguished collection of edges of
+$\Gfifteen$, defined by the transport geometry inherited from the construction.
+We denote the sector associated with a vertex $v\in V(\Gfifteen)$ by
+\[
+S(v)\subseteq E(\Gfifteen).
+\]
+
+The sectors are not chosen ad hoc. They are induced by the thalion. Each sector
+records the edge content locally visible from a given core vertex under the
+transport incidence law.
+
+\subsection{The sector--edge incidence matrix}
+
+\begin{definition}[Sector--edge incidence matrix]
+Let the rows of \(M\) be indexed by the vertices of \(\Gfifteen\), and let the
+columns of \(M\) be indexed by the edges of \(\Gfifteen\). The
+\emph{sector--edge incidence matrix} is the matrix
+\[
+M=(M_{v,e})\in \{0,1\}^{15\times 30}
+\]
+defined by
+\[
+M_{v,e}=
+\begin{cases}
+1,& e\in S(v),\\
+0,& e\notin S(v).
+\end{cases}
+\]
+\end{definition}
+
+Thus each row of \(M\) is the characteristic vector of a sector, expressed in
+edge coordinates.
+
+\subsection{Interpretation of rows and columns}
+
+Rows correspond to vertices of the core graph, or equivalently to sectors.
+Columns correspond to edges of the core graph. The entry \(M_{v,e}\) records
+whether the edge \(e\) lies in the sector based at \(v\).
+
+This gives two compatible ways to read the matrix. First, one may regard \(M\)
+combinatorially, as a finite incidence table. Second, one may regard \(M\)
+geometrically, as a family of vectors in \(\mathbb{R}^{30}\).
+
+\subsection{Regularity of the sector system}
+
+The sector system has strong internal regularity. Each row of \(M\) has the
+same weight, since every sector has the same cardinality, and each edge lies in
+the same number of sectors. In the present construction, each sector has size
+$14$, and each edge lies in exactly $7$ sectors.
+
+\subsection{Summary}
+
+The outcome of this section is the passage
+\[
+\text{thalion}
+\longrightarrow
+\text{sector system}
+\longrightarrow
+M.
+\]
+The next section defines the Thalean quadratic
+\[
+Q:=MM^{\mathsf T},
+\]
+which records the sector-overlap geometry.

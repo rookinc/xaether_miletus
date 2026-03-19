@@ -1,0 +1,284 @@
+\section{Explicit Sector Data}
+\label{app:sector-data}
+
+This appendix records the finite sector data underlying the matrix
+\[
+M\in\{0,1\}^{15\times 30}
+\]
+and the Thalean quadratic
+\[
+Q=MM^{\mathsf T}.
+\]
+Its purpose is to expose the raw combinatorial information behind the incidence
+and spherical claims in the main body of the paper.
+
+\subsection{The core graph and its indexing}
+
+Throughout this appendix, let
+\[
+\Gfifteen\cong \LP
+\]
+denote the core graph. Fix an ordering of its vertex set
+\[
+V(\Gfifteen)=\{u_1,\dots,u_{15}\}
+\]
+and an ordering of its edge set
+\[
+E(\Gfifteen)=\{a_1,\dots,a_{30}\}.
+\]
+
+The final revision should replace these placeholder labels by the exact indexing
+used in the computational artifacts. The only requirement is consistency: the
+same row/column ordering must be used throughout the appendix for the sector
+lists, the incidence matrix \(M\), the overlap matrix \(Q\), and the centered
+vector computations.
+
+\subsection{Sector lists}
+
+For each core vertex \(u_i\), the Thalean construction determines a sector
+\[
+S(u_i)\subseteq E(\Gfifteen).
+\]
+These sectors may be listed explicitly as edge subsets:
+\[
+S(u_i)=\{a_{i_1},a_{i_2},\dots,a_{i_k}\}.
+\]
+
+The final version of this appendix should include the complete list
+\[
+S(u_1),\dots,S(u_{15}).
+\]
+
+A recommended presentation is either:
+
+\begin{itemize}
+\item one displayed set for each \(u_i\), or
+\item a compact table with one row per sector.
+\end{itemize}
+
+A template form is:
+\[
+\begin{aligned}
+S(u_1)&=\{\cdots\},\\
+S(u_2)&=\{\cdots\},\\
+&\vdots\\
+S(u_{15})&=\{\cdots\}.
+\end{aligned}
+\]
+
+These are the defining data from which the matrix \(M\) is constructed.
+
+\subsection{The sector--edge incidence matrix}
+
+With the row and column orderings fixed, the sector--edge incidence matrix is
+\[
+M=(M_{ij})\in\{0,1\}^{15\times 30},
+\]
+where
+\[
+M_{ij}=
+\begin{cases}
+1,& a_j\in S(u_i),\\
+0,& a_j\notin S(u_i).
+\end{cases}
+\]
+
+The complete matrix should be included in the final appendix in one of the
+following forms:
+
+\begin{itemize}
+\item as a displayed \(15\times 30\) binary matrix;
+\item as a row-by-row list of supports;
+\item as a machine-readable artifact referenced explicitly from the paper.
+\end{itemize}
+
+A row-support presentation is often easiest to read:
+\[
+\mathrm{supp}(m_i)=\{j : M_{ij}=1\},
+\]
+so that each row \(m_i\) is determined by its support among the \(30\) edge
+indices.
+
+\subsection{Row and column regularity}
+
+The matrix \(M\) is not arbitrary. It satisfies strong regularity conditions.
+In particular, the final appendix should state:
+
+\begin{itemize}
+\item the common row weight
+\[
+|S(u_i)|=14 \quad\text{for all }i;
+\]
+\item the common column weight
+\[
+|\{i : a_j\in S(u_i)\}|=7 \quad\text{for all }j.
+\]
+\end{itemize}
+
+A useful summary table is:
+\[
+\begin{array}{c|c}
+\text{quantity} & \text{value} \\
+\hline
+\text{number of sectors} & 15 \\
+\text{number of core edges} & 30 \\
+\text{row weight} & 14 \\
+\text{column weight} & 7
+\end{array}
+\]
+
+\subsection{The overlap matrix}
+
+From the sector matrix we form
+\[
+Q:=MM^{\mathsf T}.
+\]
+The entries of \(Q\) are
+\[
+Q_{ij}=|S(u_i)\cap S(u_j)|.
+\]
+
+The final appendix should include either the full \(15\times 15\) overlap matrix
+or a distance-class summary sufficient to reconstruct it. Since the main text
+proves that
+\[
+Q=14D_0+9D_1+5D_2+4D_3,
+\]
+the overlap matrix is determined by graph distance in \(\Gfifteen\). Thus one
+may present \(Q\) compactly via the table
+\[
+\begin{array}{c|c}
+d(u_i,u_j) & Q_{ij} \\
+\hline
+0 & 14 \\
+1 & 9 \\
+2 & 5 \\
+3 & 4
+\end{array}
+\]
+
+If desired, the full matrix can then be reconstructed from the distance matrix
+of \(\Gfifteen\).
+
+\subsection{Distance matrix of the core}
+
+For completeness, it is useful to include the distance matrix
+\[
+D=(d(u_i,u_j))_{1\le i,j\le 15}
+\]
+of the core graph. Since the overlap matrix \(Q\) depends only on distance, the
+pair \((D,Q)\) gives a transparent finite summary of the entire quadratic
+sector geometry.
+
+A compact appendix presentation may therefore include:
+
+\begin{enumerate}
+\item the adjacency matrix \(\coreadj\) of \(\Gfifteen\);
+\item the distance matrix \(D\);
+\item the overlap matrix \(Q\).
+\end{enumerate}
+
+\subsection{Centered sector vectors}
+
+Let \(m_1,\dots,m_{15}\in\mathbb R^{30}\) denote the rows of \(M\). Define the
+mean sector vector
+\[
+\mu=\frac1{15}\sum_{i=1}^{15} m_i
+\]
+and the centered vectors
+\[
+\widetilde m_i=m_i-\mu.
+\]
+
+The final appendix should include enough data to verify the centered geometry.
+A practical presentation is:
+
+\begin{itemize}
+\item either the vectors \(\widetilde m_i\) explicitly as rational vectors in
+\(\mathbb R^{30}\),
+\item or the centered Gram matrix
+\[
+\widetilde Q_{ij}=\langle \widetilde m_i,\widetilde m_j\rangle.
+\]
+\end{itemize}
+
+Since the main text uses these vectors only through their inner products, the
+centered Gram matrix is usually the more economical choice.
+
+\subsection{Normalized spherical data}
+
+To obtain the spherical realization, each centered vector is normalized:
+\[
+x_i=\frac{\widetilde m_i}{\|\widetilde m_i\|}.
+\]
+
+The final appendix should then record the normalized inner products
+\[
+\langle x_i,x_j\rangle.
+\]
+The paper proves that for \(i\neq j\), these take exactly three values:
+\[
+\frac{37}{112},\qquad -\frac{23}{112},\qquad -\frac{38}{112}.
+\]
+
+A compact verification table is therefore:
+\[
+\begin{array}{c|c}
+d(u_i,u_j) & \langle x_i,x_j\rangle \\
+\hline
+1 & \frac{37}{112} \\
+2 & -\frac{23}{112} \\
+3 & -\frac{38}{112}
+\end{array}
+\]
+
+If the full normalized Gram matrix is included, this table may be omitted.
+
+\subsection{Suggested final layout}
+
+A polished final version of this appendix could be organized as follows:
+
+\begin{enumerate}
+\item vertex and edge indexing for \(\Gfifteen\);
+\item explicit sector sets \(S(u_i)\);
+\item row supports of \(M\);
+\item full or partial display of the matrix \(M\);
+\item adjacency and distance matrices for \(\Gfifteen\);
+\item overlap matrix \(Q=MM^{\mathsf T}\);
+\item centered Gram matrix;
+\item normalized Gram matrix or distance-to-inner-product table.
+\end{enumerate}
+
+\subsection{Machine-readable artifacts}
+
+Because the explicit matrix and vector data are somewhat large, it may be better
+to place the full arrays in supplementary files and keep only summaries in the
+typeset appendix. A good compromise is:
+
+\begin{itemize}
+\item include sector lists and overlap summaries in the PDF;
+\item provide full matrices and vector arrays in a supplementary machine-readable
+archive;
+\item reference the exact filenames in this appendix.
+\end{itemize}
+
+For example, the final version might refer to files such as
+
+\begin{itemize}
+\item \texttt{sector\_sets.json},
+\item \texttt{sector\_incidence\_matrix.csv},
+\item \texttt{overlap\_matrix.csv},
+\item \texttt{centered\_gram\_matrix.csv},
+\item \texttt{normalized\_gram\_matrix.csv}.
+\end{itemize}
+
+\subsection{Summary}
+
+This appendix contains the raw sector data behind the main incidence and
+spherical results: the sector sets, the matrix \(M\), the overlap matrix
+\[
+Q=MM^{\mathsf T},
+\]
+and the centered and normalized geometric data derived from \(M\). The purpose
+of these tables is not to advance the conceptual story, but to make the paper's
+finite claims directly checkable from explicit data.

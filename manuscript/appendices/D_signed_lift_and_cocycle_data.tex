@@ -1,0 +1,91 @@
+\section{Signed Lift and Cocycle Data}
+
+This appendix records the signed-lift layer and the cocycle data used in the Thalean construction. Its purpose is twofold: first, to make explicit the discrete sign structure carried by the relevant transport system; second, to separate proof-level statements from computational realizations and data conventions.
+
+\subsection{Signed Lift Framework}
+
+Let $G$ denote the core graph under study, and let $\widetilde{G}$ denote a signed lift or covering structure encoding an additional $\{\pm 1\}$-valued layer on the relevant incidence data. Concretely, one may think of this as assigning a sign to each admissible transport relation, edge class, or sector transition appearing in the construction.
+
+The signed lift is not introduced as an auxiliary decoration only. Rather, it is part of the mechanism by which the incidence law becomes rigid enough to support the quadratic formalism described in the main body of the paper.
+
+\subsection{Cocycle Convention}
+
+We model the sign structure by a $\{\pm 1\}$-valued cocycle
+\[
+\sigma : \mathcal{R} \to \{\pm 1\},
+\]
+where $\mathcal{R}$ denotes the chosen relation set. Depending on the presentation, $\mathcal{R}$ may be:
+\begin{itemize}
+    \item the edge set of a quotient graph,
+    \item a set of oriented transport moves,
+    \item a set of sector adjacencies,
+    \item or another canonically defined family of local incidence relations.
+\end{itemize}
+
+The essential point is that $\sigma$ records whether a local relation contributes with positive or negative sign in the lifted or signed realization.
+
+When the construction is expressed cohomologically, $\sigma$ may be viewed as a $1$-cochain, and changes of local sign convention correspond to coboundary modifications. In that language, the computationally meaningful object is not necessarily a single raw sign table, but its switching class or induced cohomology class.
+
+\subsection{Compatibility with the Thalion}
+
+The thalion, as defined in the main text, is the distinguished connective relation law governing the incidence matrix $M$. The sign data encoded by $\sigma$ are compatible with the thalion when they satisfy the following principle:
+
+\begin{quote}
+A signed local relation is admissible only when its sign assignment preserves the coherence of the incidence structure selected by the thalion.
+\end{quote}
+
+In practice, this means that the cocycle data are not arbitrary labels. They are constrained by transport closure, overlap consistency, and the requirement that the induced matrix constructions remain well defined.
+
+\subsection{Relation to the Quadratic Form}
+
+The quadratic form
+\[
+Q = MM^{T}
+\]
+is built from incidence data that may already include the effect of the signed lift. Thus the cocycle influences $Q$ either directly, through signed rows of $M$, or indirectly, through the admissibility conditions determining which rows appear.
+
+Accordingly, part of the rigidity observed in $Q$ may be interpreted as a shadow of the cocycle structure. A key computational task is therefore to determine which features of $Q$ are:
+\begin{itemize}
+    \item invariant under switching,
+    \item dependent on the chosen representative cocycle,
+    \item or determined purely by the underlying unsigned incidence geometry.
+\end{itemize}
+
+\subsection{Data Recorded in This Appendix}
+
+For reproducibility, this appendix is the natural place to record the following items when finalized:
+\begin{itemize}
+    \item the indexing convention for the signed relations,
+    \item the explicit sign table or cocycle table,
+    \item the definition of any switching moves used in normalization,
+    \item representative lifted cycles or transport paths,
+    \item summary counts of positive and negative relations,
+    \item and any reduced canonical representative chosen for display.
+\end{itemize}
+
+If multiple equivalent cocycles arise, one may list a preferred representative together with the equivalence rule used to identify the others.
+
+\subsection{Cycle Constraints}
+
+A cocycle becomes mathematically meaningful only through its behavior on closed walks, transport loops, or other recursive relation patterns. The relevant obstruction data are therefore read off from cycle evaluations.
+
+Given a closed relation loop $\gamma$, one forms the product
+\[
+\sigma(\gamma) = \prod_{r \in \gamma} \sigma(r),
+\]
+with the convention that the product is taken over the ordered local relations traversed by the loop. Loops with negative evaluation detect a nontrivial sign obstruction and often signal the presence of a genuinely twisted lift.
+
+These cycle evaluations are especially useful because they survive local rewriting more robustly than raw sign tables. They are therefore among the most informative invariants to preserve in computational summaries.
+
+\subsection{Recommended Final Contents}
+
+As the manuscript matures, this appendix should be updated to include:
+\begin{enumerate}
+    \item a concise definition of the relation set $\mathcal{R}$ actually used,
+    \item the final cocycle representative $\sigma$,
+    \item a normalization or switching convention,
+    \item a table of cycle evaluations on a chosen generating family,
+    \item and a short statement explaining how these data feed into the construction of $M$ and hence into $Q$.
+\end{enumerate}
+
+In this way Appendix~D functions as the bridge between abstract incidence language and the discrete signed data produced by computation.

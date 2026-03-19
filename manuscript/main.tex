@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\input{macros}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Dodecahedral Transport, the Thalean Quadratic, and a Cubic Spherical Representation}
+\author{
+Scott Allen Cave\\
+Matsqui Territory --- Abbotsford, BC, Canada\\
+\texttt{scott@rook.ca}
+}
+\date{March 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\small
+Preprint: \href{https://doi.org/10.5281/zenodo.19043356}{10.5281/zenodo.19043356}
+\end{center}
+
+\input{abstract}
+
+\tableofcontents
+
+\input{sections/01_introduction}
+\input{sections/02_thalean_construction}
+\input{sections/03_thalean_graph_and_core}
+\input{sections/04_thalion_and_sector_incidence}
+\input{sections/05_thalean_quadratic}
+\input{sections/06_polynomial_incidence_theorem}
+\input{sections/07_spherical_realization}
+\input{sections/08_cocycle_and_signed_lift}
+\input{sections/09_discussion}
+\input{sections/10_conclusion}
+
+\appendix
+
+\input{appendices/A_computational_verification}
+\input{appendices/B_dodecahedral_labeling_and_transport_rules}
+\input{appendices/C_explicit_sector_data}
+\input{appendices/D_signed_lift_and_cocycle_data}
+
+\bibliographystyle{plain}
+\bibliography{bibliography/references}
+
+\end{document}

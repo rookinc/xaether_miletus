@@ -1,0 +1,97 @@
+\section{The Thalean Graph and its Core}
+\label{sec:graph-core}
+
+We now pass from the generative transport procedure to the resulting finite
+graphs. The first visible object is the $60$-vertex chamber graph produced by
+the Thalean construction. This graph is already highly structured: it is
+connected, tetravalent, arc-transitive, has diameter $6$, and contains
+nontrivial short-cycle data. More importantly, it admits a natural quotient
+tower
+\[
+\Gsixty \longrightarrow \Gthirty \longrightarrow \Gfifteen,
+\]
+whose deepest term is the line graph of the Petersen graph.
+
+\subsection{The $60$-vertex graph}
+
+Let $\Gsixty$ denote the graph obtained from the $60$ chamber states of the
+Thalean construction by joining two chamber states whenever they are related by
+a single admissible transport move. This is the primary transport graph of the
+paper, and we identify it with the Thalean graph.
+
+\begin{proposition}
+The graph $\Gsixty$ is connected and $4$-regular.
+\end{proposition}
+
+\begin{proof}
+Each chamber state admits four elementary transport moves, so every vertex has
+degree $4$. Connectedness follows from the connectedness of the underlying flag
+transport system and is verified computationally.
+\end{proof}
+
+The graph $\Gsixty$ has the invariant package
+\[
+|V|=60,\qquad |E|=120,\qquad |\mathrm{Aut}(G)|=480,\qquad \mathrm{diam}(G)=6,
+\]
+with shell vector
+\[
+(1,4,8,16,24,6,1).
+\]
+
+\begin{theorem}
+The graph $\Gsixty$ is isomorphic to the arc-transitive tetravalent graph
+\[
+\mathrm{AT4val}[60,6],
+\]
+corresponding to \texttt{Graph52002} in the House of Graphs.
+\end{theorem}
+
+\begin{proof}
+The transport construction yields a connected $4$-regular graph on $60$
+vertices with the invariant package above. Comparison with the arc-transitive
+census and canonical encodings identifies it as $\mathrm{AT4val}[60,6]$.
+\end{proof}
+
+\subsection{The quotient tower}
+
+The chamber graph admits two natural quotient steps:
+\[
+\Gsixty \longrightarrow \Gthirty \longrightarrow \Gfifteen.
+\]
+The first quotient arises from the double-cover structure in the chamber graph;
+the second is the deeper core quotient relevant to the incidence and cocycle
+structure. In the present paper, the crucial endpoint is $\Gfifteen$.
+
+\subsection{The Petersen line-graph core}
+
+\begin{theorem}[Petersen line-graph core]
+The graph $\Gfifteen$ obtained as the deepest quotient of the Thalean
+construction is isomorphic to the line graph of the Petersen graph:
+\[
+\Gfifteen \cong \LP.
+\]
+\end{theorem}
+
+\begin{proof}
+The quotient construction yields a $15$-vertex $4$-regular graph with $30$
+edges. Explicit graph-isomorphism verification identifies it with $\LP$.
+\end{proof}
+
+Under this identification, the vertices of $\Gfifteen$ may be regarded as the
+$15$ edges of the Petersen graph, and adjacency in $\Gfifteen$ records
+incidence of those edges at a common endpoint.
+
+\subsection{Why the core matters}
+
+The appearance of $\LP$ is the structural hinge of the paper. The $60$-vertex
+graph is the transport object, but the $15$-vertex graph is the algebraic core.
+It is on $\Gfifteen$ that the incidence matrix $M$ is defined, the Thalean
+quadratic
+\[
+Q := MM^{\mathsf T}
+\]
+is formed, and the cubic identity
+\[
+Q = \coreadj^3 + 2\coreadj^2 + 2I
+\]
+is proved.

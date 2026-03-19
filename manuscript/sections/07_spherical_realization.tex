@@ -1,0 +1,99 @@
+\section{Spherical Realization}
+\label{sec:spherical}
+
+The polynomial incidence identity has a direct Euclidean consequence. The
+sector vectors given by the rows of \(M\) do not only form a finite incidence
+system; after centering and normalization, they realize a rigid spherical
+configuration.
+
+\subsection{Centering the sector vectors}
+
+Let \(m_v\in\mathbb{R}^{30}\) denote the row of \(M\) corresponding to the
+vertex \(v\in V(\Gfifteen)\). Since each sector has the same cardinality, all
+row vectors have the same sum. It is therefore natural to subtract the common
+mean vector and pass to centered vectors.
+
+Let
+\[
+\mu := \frac{1}{15}\sum_{v\in V(\Gfifteen)} m_v.
+\]
+Define the centered sector vectors by
+\[
+\widetilde m_v := m_v-\mu.
+\]
+
+By construction,
+\[
+\sum_{v\in V(\Gfifteen)} \widetilde m_v = 0.
+\]
+
+\subsection{Normalization}
+
+To obtain a spherical configuration, we normalize the centered sector vectors to
+unit length. For each \(v\in V(\Gfifteen)\), let
+\[
+x_v := \frac{\widetilde m_v}{\|\widetilde m_v\|}.
+\]
+
+\begin{definition}[Thalean spherical realization]
+The \emph{Thalean spherical realization} is the set of normalized centered
+sector vectors
+\[
+\mathcal X = \{x_v\}_{v\in V(\Gfifteen)}.
+\]
+\end{definition}
+
+\subsection{Dimension of the realization}
+
+The centered sector vectors lie in the hyperplane orthogonal to the all-ones
+direction, and therefore in a space of dimension at most \(14\). In the present
+construction, this is the nontrivial adjacency module.
+
+\subsection{The three-angle property}
+
+\begin{theorem}[Three-angle spherical realization]
+Let \(\{x_v\}_{v\in V(\Gfifteen)}\) be the normalized centered sector vectors.
+Then the set \(\mathcal X=\{x_v\}\) is a spherical code in the
+\(14\)-dimensional nontrivial adjacency module, and for distinct
+vertices \(u,v\in V(\Gfifteen)\),
+\[
+\langle x_u,x_v\rangle \in
+\left\{
+\frac{37}{112},
+-\frac{23}{112},
+-\frac{38}{112}
+\right\},
+\]
+with the value determined by the graph distance \(d(u,v)\) in
+\(\Gfifteen\cong \LP\).
+\end{theorem}
+
+So the normalized sector geometry depends only on the distance classes
+\[
+d(u,v)=1,2,3.
+\]
+
+\subsection{Interpretation}
+
+The sphere is not the starting point of the paper. It is the end product of a
+sequence of increasingly structured objects:
+\[
+\text{thalion}
+\longrightarrow
+M
+\longrightarrow
+Q=MM^{\mathsf T}
+\longrightarrow
+\widetilde Q
+\longrightarrow
+\mathcal X.
+\]
+The polynomial incidence theorem tells us that
+\[
+Q = \coreadj^3+2\coreadj^2+2I.
+\]
+Centering removes the trivial component. Normalization then converts the
+centered quadratic geometry into unit vectors on a sphere.
+
+In this sense, the spherical realization is the normalized geometric face of the
+cubic Thalean representation.

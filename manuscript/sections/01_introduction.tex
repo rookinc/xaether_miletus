@@ -1,0 +1,112 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Local transport systems on highly symmetric combinatorial objects often produce
+global structure far more rigid than their local definitions initially suggest.
+This paper studies such a phenomenon on the flag structure of the combinatorial
+dodecahedron. From elementary local transport moves we obtain a connected
+$60$-vertex tetravalent chamber graph $\Gsixty$, which we call the
+\emph{Thalean graph}. This graph admits a natural quotient tower
+\[
+\Gsixty\to\Gthirty\to\Gfifteen,
+\]
+and the deepest quotient turns out to be a classical graph:
+\[
+\Gfifteen\cong \LP.
+\]
+The appearance of the Petersen line graph gives the construction a canonical
+core and provides the algebraic setting in which the deeper structure of the
+transport system becomes visible.
+
+The first main layer of the paper is incidence-geometric. Each vertex of the
+core graph determines a transport sector, and these sectors assemble into a
+$15\times 30$ sector--edge incidence matrix
+\[
+M.
+\]
+From this we form the central quadratic object of the paper,
+\[
+Q:=MM^{\mathsf T},
+\]
+which we call the \emph{Thalean quadratic}. The entries of $Q$ record pairwise
+sector overlaps, so $Q$ is the Gram matrix of the sector system. The main
+theorem identifies this quadratic object with a cubic polynomial in the
+adjacency operator of the core:
+\[
+Q=MM^{\mathsf T}=\coreadj^3+2\coreadj^2+2I.
+\]
+Equivalently, the quadratic geometry of the sectors is completely determined by
+the cubic polynomial
+\[
+p(x)=x^3+2x^2+2
+\]
+applied to the adjacency matrix of $\LP$.
+
+The second main layer is metric. The sector system has strong regularity: each
+sector has size $14$, and each edge of the core lies in exactly $7$ sectors.
+After subtracting the common mean vector and normalizing, the $15$ sector
+vectors lie in the $14$-dimensional subspace orthogonal to the all-ones
+direction and form a spherical configuration with exactly three distinct
+nontrivial inner products. More precisely, if $u\neq v$ are vertices of
+$\Gfifteen$, then
+\[
+\langle x_u,x_v\rangle=
+\begin{cases}
+\frac{37}{112},& d(u,v)=1,\\[4pt]
+-\frac{23}{112},& d(u,v)=2,\\[4pt]
+-\frac{38}{112},& d(u,v)=3.
+\end{cases}
+\]
+Thus the spherical geometry is completely determined by graph distance in the
+Petersen line-graph core. The sphere is not imposed externally; it is the
+normalized Euclidean realization of the quadratic overlap law.
+
+A third layer persists beyond this quadratic and spherical picture. The
+intermediate quotient
+\[
+\Gthirty\to\Gfifteen
+\]
+is a signed $2$-lift, and the induced edge-signing defines a
+$\ZZtwo$-valued cocycle on $\Gfifteen$. This cocycle determines a nontrivial
+class in
+\[
+H^1(\Gfifteen,\ZZtwo),
+\]
+is not realizable by any local rule, and in the current presentation admits a
+minimal support representative of size $6$. This cocycle is not detected by the
+quadratic sector observables. The paper therefore separates the transport
+structure into two complementary invariant layers: a metric layer, encoded by
+the Thalean quadratic and its spherical realization, and a topological layer,
+encoded by the cocycle and its loop holonomy.
+
+We use the following terminology throughout. The overall local transport
+procedure on the dodecahedral flag structure is the \emph{Thalean
+construction}. The resulting $60$-vertex chamber graph is the \emph{Thalean
+graph}. The distinguished connective incidence law induced on the core graph
+will be called the \emph{thalion}. Within this language, the matrix $M$
+encodes the sector data of the thalion, and the Thalean quadratic
+\[
+Q=MM^{\mathsf T}
+\]
+records its overlap geometry.
+
+The contribution of the paper is therefore a structural identification. We show
+that a local transport rule on the combinatorial dodecahedron compresses to a
+canonical Petersen line-graph core, induces a quadratic sector geometry
+governed by a cubic adjacency law, realizes that law as a rigid three-angle
+spherical configuration, and still retains a nonlocal cocycle invisible to the
+quadratic sector observables. This gives a precise sense in which the Thalean
+construction carries both metric rigidity and topological memory.
+
+The paper is organized as follows. Section~\ref{sec:construction} defines the
+Thalean construction and the resulting chamber graph. Section~\ref{sec:graph-core}
+describes the quotient tower and identifies the Petersen line-graph core.
+Section~\ref{sec:thalion-sector} introduces the thalion and its sector
+incidence matrix. Section~\ref{sec:quadratic} defines the Thalean quadratic,
+and Section~\ref{sec:polynomial} proves the polynomial incidence identity
+\[
+Q=\coreadj^3+2\coreadj^2+2I.
+\]
+Section~\ref{sec:spherical} derives the spherical realization. Section~\ref{sec:cocycle}
+studies the signed lift and cocycle. The final sections synthesize the metric
+and topological layers of the construction.
